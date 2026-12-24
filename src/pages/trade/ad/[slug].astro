@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";import Header from "../../../components/Header.astro";import Footer from "../../../components/Footer.astro";
-const ad=await Astro.locals.runtime.env.DB.prepare("SELECT title,company_name,description,country,city,contact_phone,whatsapp FROM ads WHERE slug=? AND approval_status='approved' AND payment_status='approved' AND expires_at>datetime('now')").bind(Astro.params.slug).first<any>();
+const ad=await Astro.locals.runtime.env.DB.prepare("SELECT title,company_name,description,country,city,contact_phone,whatsapp FROM ads WHERE slug=? AND approval_status='approved' AND payment_status='approved' AND julianday(expires_at)>julianday('now')").bind(Astro.params.slug).first<any>();
 if(!ad)return Astro.redirect("/trade/");
 ---
 <MainLayout title={`${ad.title} | جالوکس تجارت`} description={String(ad.description).slice(0,155)}><Header/><main class="section"><article class="container content"><span class="eyebrow">JALUX TRADE</span><h1>{ad.title}</h1><h2>{ad.company_name}</h2><p>{ad.description}</p><p>موقعیت: {ad.city?ad.city+"، ":""}{ad.country}</p><p>تلفن: {ad.contact_phone}</p>{ad.whatsapp&&<p><a class="button" href={`https://wa.me/${String(ad.whatsapp).replace(/\D/g,"")}`}>ارتباط در واتساپ</a></p>}</article></main><Footer/></MainLayout>
