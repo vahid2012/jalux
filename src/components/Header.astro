@@ -1,5 +1,6 @@
 ---
 import { siteConfig } from "../config/site";
+const user = Astro.locals.user;
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -30,8 +31,13 @@ import { siteConfig } from "../config/site";
       <a href="/contact-us/">تماس</a>
     </nav>
     <div class="header-actions">
-      <a class="login-link" href="/login/">ورود</a>
-      <a class="button button-small" href="/submit-ad/">ثبت آگهی <span aria-hidden="true">↗</span></a>
+      {user ? <>
+        <a class="login-link" href="/account/">حساب کاربری</a>
+        <a class="button button-small" href="/submit-ad/">ثبت آگهی <span aria-hidden="true">↗</span></a>
+      </> : <>
+        <a class="login-link" href="/login/">ورود</a>
+        <a class="button button-small" href="/register/">عضویت <span aria-hidden="true">↗</span></a>
+      </>}
     </div>
   </div>
 </header>
