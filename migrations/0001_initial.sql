@@ -15,3 +15,13 @@ INSERT OR IGNORE INTO settings(key,value) VALUES('ad_price_toman','6000000'),('a
 
 CREATE TABLE IF NOT EXISTS request_limits(id TEXT PRIMARY KEY,scope TEXT NOT NULL,ip_hash TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE INDEX IF NOT EXISTS idx_request_limits_scope_ip ON request_limits(scope,ip_hash,created_at);
+
+INSERT OR IGNORE INTO categories(id,name,slug,description,sort_order) VALUES
+('cat-agriculture','کشاورزی و مواد غذایی','agriculture','محصولات کشاورزی، مواد غذایی و صنایع وابسته',1),
+('cat-metals','فلزات و مواد معدنی','metals-minerals','فلزات، سنگ معدن و مواد معدنی',2),
+('cat-petrochemicals','نفت، گاز و پتروشیمی','oil-gas-petrochemicals','محصولات نفتی، گازی و پتروشیمی',3),
+('cat-machinery','ماشین‌آلات و تجهیزات','machinery-equipment','ماشین‌آلات صنعتی و تجهیزات تخصصی',4),
+('cat-construction','ساختمان و مصالح','construction-materials','مصالح ساختمانی و محصولات عمرانی',5),
+('cat-textiles','نساجی و پوشاک','textiles-apparel','پارچه، منسوجات و پوشاک',6),
+('cat-chemicals','مواد شیمیایی','chemicals','مواد شیمیایی صنعتی و تخصصی',7),
+('cat-services','خدمات تجاری','business-services','خدمات بازرگانی، لجستیک و پشتیبانی تجارت',8);
