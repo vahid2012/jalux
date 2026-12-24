@@ -24,7 +24,7 @@ if (Astro.locals.user) return Astro.redirect(safeNext);
         <button class="button" type="submit">ورود به حساب</button>
         <p id="result" role="status" aria-live="polite"></p>
       </form>
-      <p>حساب کاربری ندارید؟ <a class="text-link" href="/register/?next={encodeURIComponent(safeNext)}">ایجاد حساب جدید</a></p>
+      <p>حساب کاربری ندارید؟ <a class="text-link" href={`/register/?next=${encodeURIComponent(safeNext)}`}>ایجاد حساب جدید</a></p>
     </div>
   </main>
   <Footer />
