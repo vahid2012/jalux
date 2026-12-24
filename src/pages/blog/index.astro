@@ -1,0 +1,32 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+
+const articles = [
+  { category: "صادرات و تجارت", title: "چگونه برای صادرات محصول ایرانی آماده شویم؟", description: "از ارزیابی ظرفیت تولید تا شناخت بازار هدف، اسناد و انتخاب شریک تجاری؛ یک نقشه راه عملی برای شروع صادرات.", href: "/blog/export-readiness/", date: "راهنمای کاربردی" },
+  { category: "بازاریابی B2B", title: "چطور تأمین‌کننده معتبر برای خرید عمده پیدا کنیم؟", description: "معیارهای بررسی تولیدکننده و عمده‌فروش، نمونه‌گیری، استعلام ظرفیت و کاهش ریسک معامله را مرور می‌کنیم.", href: "/blog/find-reliable-supplier/", date: "راهنمای خرید" },
+  { category: "طراحی وب", title: "وب‌سایت شرکتی صادراتی چه ویژگی‌هایی باید داشته باشد؟", description: "ساخت اعتماد برای خریدار خارجی با محتوای چندزبانه، معرفی شفاف محصول، اطلاعات تماس و زیرساخت فنی مناسب.", href: "/blog/export-company-website/", date: "راهنمای دیجیتال" }
+];
+---
+<MainLayout title="بلاگ جالوکس | آموزش تجارت، صادرات و طراحی وب" description="مقالات کاربردی جالوکس درباره صادرات، تجارت B2B، انتخاب تأمین‌کننده، بازاریابی و طراحی وب‌سایت حرفه‌ای.">
+  <Header />
+  <main>
+    <section class="page-hero"><div class="container"><span class="eyebrow">JALUX JOURNAL</span><h1>دانش و راهکار برای رشد کسب‌وکار</h1><p class="muted">مقاله‌ها و راهنماهای کاربردی در تجارت، صادرات، ارتباطات B2B و حضور حرفه‌ای در فضای دیجیتال.</p></div></section>
+    <section class="section"><div class="container">
+      <div class="section-heading"><span class="eyebrow">آخرین مطالب</span><h2>از ایده تا اقدام</h2><p class="muted">محتواهایی برای تصمیم‌گیری بهتر تولیدکنندگان، بازرگانان و مدیران کسب‌وکار.</p></div>
+      <div class="blog-grid">{articles.map((article) => <article class="blog-card"><span class="blog-category">{article.category}</span><p class="blog-date">{article.date}</p><h2><a href={article.href}>{article.title}</a></h2><p class="muted">{article.description}</p><a class="text-link" href={article.href}>مطالعه مقاله ←</a></article>)}</div>
+      <div class="blog-cta"><div><h2>می‌خواهید کسب‌وکار خود را معرفی کنید؟</h2><p class="muted">در جالوکس تجارت، صفحه‌ای مستقل برای معرفی فعالیت و توانمندی‌های تجاری خود داشته باشید.</p></div><a class="button" href="/submit-ad/">ثبت آگهی تجاری</a></div>
+    </div></section>
+  </main>
+  <Footer />
+</MainLayout>
+<style>
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.blog-card{border:1px solid #e7ebf1;border-radius:16px;padding:26px;background:#fff;display:flex;flex-direction:column;min-height:290px}
+.blog-category{color:#9b7434;font-weight:700;font-size:13px}.blog-date{font-size:12px;color:#8a94a5;margin:8px 0}
+.blog-card h2{font-size:21px;line-height:1.7;margin:5px 0 12px}.blog-card h2 a:hover{color:#9b7434}
+.blog-card .text-link{margin-top:auto;padding-top:18px}.blog-cta{margin-top:48px;padding:30px;border-radius:16px;background:#f5f0e6;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.blog-cta h2{font-size:22px;margin:0 0 6px}.blog-cta p{margin:0}
+@media(max-width:850px){.blog-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.blog-grid{grid-template-columns:1fr}.blog-cta{align-items:flex-start;flex-direction:column}}
+</style>
