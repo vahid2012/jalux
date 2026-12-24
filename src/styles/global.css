@@ -37,3 +37,11 @@ h1{font-size:clamp(34px,5vw,58px);line-height:1.45;margin:14px 0 18px}
 .content{padding:55px 0;max-width:850px}.content p{color:#566278}
 .form-note{padding:18px;border-radius:12px;background:#fff7e8;border:1px solid #eedcb7;color:#705628}
 @media(max-width:760px){.header-inner{padding:14px 0;flex-wrap:wrap}.header-inner nav{order:3;width:100%;overflow:auto;gap:18px;padding-bottom:5px}.header-inner nav a{white-space:nowrap}.header-inner>.button{margin-inline-start:auto}.hero{padding:75px 0}.cards{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}.section{padding:55px 0}}
+
+label{display:grid;gap:7px;font-weight:600;font-size:14px;color:#26334b}
+input,textarea,select{width:100%;font:inherit;font-size:14px;padding:11px 13px;border:1px solid #d8dee8;border-radius:8px;background:#fff;color:#17233b;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#b18b48;box-shadow:0 0 0 3px #b18b4820}
+textarea{resize:vertical}
+button{font:inherit;cursor:pointer;border:0}
+button:disabled{opacity:.6;cursor:not-allowed}
+details summary{list-style-position:inside}
