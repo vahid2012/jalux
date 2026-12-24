@@ -1,6 +1,0 @@
-{
- "$schema":"node_modules/wrangler/config-schema.json","name":"jalux","main":"@astrojs/cloudflare/entrypoints/server","compatibility_date":"2026-12-24","compatibility_flags":["nodejs_compat"],
- "assets":{"directory":"./dist/client","binding":"ASSETS"},
- "d1_databases":[{"binding":"DB","database_name":"jalux-db","database_id":"REPLACE_WITH_YOUR_D1_DATABASE_ID","migrations_dir":"migrations"}],
- "vars":{"SITE_URL":"https://jalux.ir","WHATSAPP_NUMBER":"REPLACE_WITH_WHATSAPP_NUMBER","PAYMENT_CARD_HOLDER":"REPLACE_WITH_CARD_HOLDER","PAYMENT_CARD_NUMBER":"REPLACE_WITH_CARD_NUMBER","PAYMENT_IBAN":"REPLACE_WITH_IBAN"}
-}
