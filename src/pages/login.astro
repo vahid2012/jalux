@@ -1,5 +1,59 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";import Header from "../components/Header.astro";import Footer from "../components/Footer.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import JaluxIllustration from "../components/JaluxIllustration.astro";
+const next = Astro.url.searchParams.get("next") || "/account/";
+const safeNext = next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/account/";
+if (Astro.locals.user) return Astro.redirect(safeNext);
 ---
-<MainLayout title="ورود | جالوکس"><Header/><main class="section"><div class="container"><JaluxIllustration tone="growth" title="ورود به جالوکس" subtitle="مدیریت ارتباطات تجاری شما" /></div><div class="container content"><h1>ورود به حساب</h1><form id="login-form" class="card"><label>ایمیل<input name="email" type="email" required autocomplete="email"/></label><label>رمز عبور<input name="password" type="password" required autocomplete="current-password"/></label><button class="button" type="submit">ورود</button><p id="result" role="status"></p></form><p>حساب ندارید؟ <a class="text-link" href="/register/">ثبت‌نام کنید</a></p></div></main><Footer/><script>const f=document.querySelector<HTMLFormElement>("#login-form");f?.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(f);const r=await fetch("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:d.get("email"),password:d.get("password")})});const j=(await r.json()) as {error?:string};const o=document.querySelector("#result");if(o)o.textContent=j.error||"ورود موفق؛ در حال انتقال";if(r.ok)location.href="/account/"});</script></MainLayout>
+<MainLayout title="ورود به حساب کاربری | جالوکس" description="ورود امن به حساب کاربری جالوکس برای مدیریت آگهی‌های تجاری.">
+  <Header />
+  <main class="section">
+    <div class="container"><JaluxIllustration tone="growth" title="ورود به جالوکس" subtitle="مدیریت آگهی‌ها و ارتباطات تجاری شما" /></div>
+    <div class="container content">
+      <h1>ورود به حساب کاربری</h1>
+      <p class="muted">برای ثبت آگهی، پیگیری پرداخت و مدیریت معرفی‌های تجاری وارد حساب خود شوید.</p>
+      <form id="login-form" class="card" style="display:grid;gap:14px;max-width:560px">
+        <label>ایمیل
+          <input name="email" type="email" required maxlength="160" autocomplete="username" placeholder="name@example.com" />
+        </label>
+        <label>رمز عبور
+          <input name="password" type="password" required maxlength="200" autocomplete="current-password" />
+        </label>
+        <button class="button" type="submit">ورود به حساب</button>
+        <p id="result" role="status" aria-live="polite"></p>
+      </form>
+      <p>حساب کاربری ندارید؟ <a class="text-link" href="/register/?next={encodeURIComponent(safeNext)}">ایجاد حساب جدید</a></p>
+    </div>
+  </main>
+  <Footer />
+  <script define:vars={{safeNext}}>
+    const form = document.querySelector("#login-form");
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const output = document.querySelector("#result");
+      const data = new FormData(form);
+      if (button) button.disabled = true;
+      if (output) output.textContent = "در حال بررسی اطلاعات ورود…";
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email: data.get("email"), password: data.get("password") })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          if (output) output.textContent = result.error || "ورود انجام نشد. اطلاعات را بررسی کنید.";
+          if (button) button.disabled = false;
+          return;
+        }
+        window.location.assign(safeNext);
+      } catch {
+        if (output) output.textContent = "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.";
+        if (button) button.disabled = false;
+      }
+    });
+  </script>
+</MainLayout>
