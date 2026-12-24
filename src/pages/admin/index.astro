@@ -19,7 +19,7 @@ document.querySelectorAll<HTMLButtonElement>("button[data-action]").forEach((b)=
   const values:Record<string,string>={};
   for(const [key,label,value] of fields){const next=window.prompt(label,value);if(next===null)return;values[key]=next;}
   const response=await fetch("/api/admin/ads/"+encodeURIComponent(id),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({title:values.title,company_name:values.company,description:values.description,country:values.country,city:values.city,contact_name:values.contactName,contact_email:values.contactEmail,contact_phone:values.phone,whatsapp:values.whatsapp})});
-  const data=await response.json().catch(()=>({}));
+  const data=await response.json().catch(()=>({})) as {error?:string};
   if(out)out.textContent=data.error||(response.ok?"اطلاعات آگهی ویرایش شد.":"ویرایش انجام نشد.");
   if(response.ok)window.location.reload();
   return;
