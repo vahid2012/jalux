@@ -1,0 +1,12 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { siteConfig } from "../config/site";
+---
+<MainLayout title="تماس با جالوکس">
+  <Header />
+  <main><section class="page-hero"><div class="container"><span class="eyebrow">CONTACT</span><h1>تماس با جالوکس</h1><p class="muted">برای همکاری تجاری یا دریافت مشاوره طراحی وب با ما در ارتباط باشید.</p></div></section>
+  <section class="section"><div class="container content"><div class="form-note">اطلاعات تماس نهایی پس از دریافت شماره رسمی مجموعه در این بخش قرار می‌گیرد.</div><p>تلفن: {siteConfig.phone === "PHONE_NUMBER" ? "در انتظار ثبت شماره رسمی" : siteConfig.phone}</p><p>واتساپ: {siteConfig.whatsapp === "WHATSAPP_NUMBER" ? "در انتظار ثبت شماره رسمی" : siteConfig.whatsapp}</p></div></section></main>
+  <Footer />
+</MainLayout>
