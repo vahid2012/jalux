@@ -1,0 +1,7 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";import Header from "../../../components/Header.astro";import Footer from "../../../components/Footer.astro";
+const cat=await Astro.locals.runtime.env.DB.prepare("SELECT id,name,description FROM categories WHERE slug=? AND is_active=1").bind(Astro.params.slug).first<any>();
+if(!cat)return Astro.redirect("/trade/categories/");
+const ads=await Astro.locals.runtime.env.DB.prepare("SELECT slug,title,company_name,description,country,city FROM ads WHERE category_id=? AND approval_status='approved' AND payment_status='approved' AND julianday(expires_at)>julianday('now') ORDER BY published_at DESC LIMIT 100").bind(cat.id).all();
+---
+<MainLayout title={`${cat.name} | دسته‌بندی تجاری جالوکس`} description={cat.description}><Header/><main><section class="page-hero"><div class="container"><span class="eyebrow">JALUX TRADE</span><h1>{cat.name}</h1><p class="muted">{cat.description}</p></div></section><section class="section"><div class="container">{ads.results.length?<div class="cards">{ads.results.map((a:any)=><article class="card"><h2>{a.title}</h2><p>{a.company_name} · {a.city? a.city+"، ":""}{a.country}</p><p>{String(a.description).slice(0,150)}...</p><a class="text-link" href={`/trade/ad/${a.slug}/`}>جزئیات آگهی ←</a></article>)}</div>:<p class="muted">هنوز آگهی تأییدشده‌ای در این دسته ثبت نشده است.</p>}</div></section></main><Footer/></MainLayout>
