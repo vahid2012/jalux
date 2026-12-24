@@ -14,7 +14,7 @@ npm run dev
 ## آماده‌سازی Cloudflare
 1. در Cloudflare یک D1 database با نام `jalux-db` بسازید.
 2. مقدار `database_id` در `wrangler.jsonc` را با شناسه واقعی جایگزین کنید.
-3. متغیرهای `ADMIN_EMAIL`، `WHATSAPP_NUMBER`، `PAYMENT_CARD_HOLDER`، `PAYMENT_CARD_NUMBER` و `PAYMENT_IBAN` را با مقادیر واقعی تنظیم کنید. شماره حساب و اطلاعات تماس عمومی‌اند؛ Secrets را فقط در تنظیمات امن Worker قرار دهید.
+3. متغیرهای `WHATSAPP_NUMBER`، `PAYMENT_CARD_HOLDER`، `PAYMENT_CARD_NUMBER` و `PAYMENT_IBAN` را با مقادیر واقعی تنظیم کنید. شماره حساب و اطلاعات تماس عمومی‌اند؛ Secrets را فقط در تنظیمات امن Worker قرار دهید.
 4. Migration را اجرا کنید: `npx wrangler d1 migrations apply jalux-db --remote`.
 5. برای ساخت حساب مدیر، ابتدا با ایمیل مدیر در سایت ثبت‌نام کنید، سپس از D1 Console یا اجرای SQL امن، نقش را دستی ارتقا دهید:
    ```sql
