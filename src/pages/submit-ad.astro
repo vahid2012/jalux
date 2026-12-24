@@ -1,0 +1,12 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { siteConfig } from "../config/site";
+---
+<MainLayout title="درخواست ثبت آگهی تجاری">
+  <Header />
+  <main><section class="page-hero"><div class="container"><span class="eyebrow">ADVERTISING</span><h1>درخواست ثبت آگهی تجاری</h1><p class="muted">درخواست اولیه ثبت آگهی در جالوکس تجارت.</p></div></section>
+  <section class="section"><div class="container content"><div class="form-note"><strong>تعرفه:</strong> {siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان برای {siteConfig.adDurationDays} روز.<br />این صفحه در حال حاضر صرفاً اطلاع‌رسانی است؛ فرم هنوز به پایگاه داده متصل نیست و هیچ درخواستی ذخیره نمی‌شود. امکان آپلود فایل برای کاربران در نظر گرفته نخواهد شد.</div></div></section></main>
+  <Footer />
+</MainLayout>
