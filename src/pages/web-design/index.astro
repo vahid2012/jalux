@@ -1,0 +1,13 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+<MainLayout title="جالوکس وب | طراحی و توسعه وب‌سایت">
+  <Header />
+  <main><section class="page-hero"><div class="container"><span class="eyebrow">JALUX WEB</span><h1>طراحی و توسعه وب‌سایت</h1><p class="muted">راهکارهای دیجیتال متناسب با اهداف و مدل کسب‌وکار شما.</p></div></section>
+  <section class="section"><div class="container"><div class="cards">
+    {["وب‌سایت شرکتی","فروشگاه اینترنتی","وب‌سایت صادراتی","وب‌سایت چندزبانه","توسعه اختصاصی","سئو و پشتیبانی"].map((item)=><article class="card"><h3>{item}</h3><p>تحلیل نیاز، طراحی تجربه کاربری و توسعه متناسب با پروژه.</p><a class="text-link" href="/contact-us/">درخواست مشاوره ←</a></article>)}
+  </div></div></section></main>
+  <Footer />
+</MainLayout>
