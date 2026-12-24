@@ -4,71 +4,77 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { siteConfig } from "../config/site";
 import JaluxIllustration from "../components/JaluxIllustration.astro";
-if (!Astro.locals.user) return Astro.redirect("/login/?next=%2Fsubmit-ad%2F");
 const categories = await Astro.locals.runtime.env.DB.prepare("SELECT id,name FROM categories WHERE is_active=1 ORDER BY sort_order,name").all();
 ---
-<MainLayout title="ثبت آگهی تجاری | جالوکس" description="ثبت معرفی تولیدکننده، تأمین‌کننده، صادرکننده و کسب‌وکار در بازار تجاری جالوکس.">
+<MainLayout title="ثبت آگهی تجاری | جالوکس" description="ثبت معرفی کسب‌وکار در بازار تجاری جالوکس بدون نیاز به عضویت.">
   <Header />
   <main>
-    <section class="page-hero"><div class="container">
-      <span class="eyebrow">JALUX TRADE</span>
-      <h1>ثبت آگهی تجاری</h1>
-      <p class="muted">اطلاعات کسب‌وکار خود را ثبت کنید. آگهی پس از بررسی محتوا و تأیید پرداخت منتشر خواهد شد.</p>
-    </div></section>
+    <section class="page-hero"><div class="container"><span class="eyebrow">JALUX TRADE</span><h1>ثبت آگهی تجاری</h1><p class="muted">بدون نیاز به ثبت‌نام؛ فرم را تکمیل کنید و کد رهگیری و اطلاعات پرداخت را دریافت کنید.</p></div></section>
     <div class="container"><JaluxIllustration tone="trade" title="ثبت آگهی تجاری" subtitle="معرفی کسب‌وکار به مخاطبان مرتبط" /></div>
     <section class="section"><div class="container content">
-      <div class="form-note">
-        تعرفه انتشار: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong> برای {siteConfig.adDurationDays.toLocaleString("fa-IR")} روز.
-        پس از ثبت اطلاعات، شناسه آگهی و راهنمای پرداخت نمایش داده می‌شود. امکان بارگذاری فایل یا تصویر در این فرم وجود ندارد.
-      </div>
+      <div class="form-note">تعرفه انتشار: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong> برای {siteConfig.adDurationDays.toLocaleString("fa-IR")} روز. آگهی پس از بررسی مدیر منتشر می‌شود. بارگذاری فایل و تصویر در این فرم فعال نیست.</div>
       <form id="ad-form" class="card" style="display:grid;gap:14px;margin-top:22px">
+        <label>نام و نام خانوادگی مسئول آگهی<input name="contact_name" required minlength="2" maxlength="120" autocomplete="name" /></label>
+        <label>ایمیل (اختیاری)<input name="contact_email" type="email" maxlength="160" autocomplete="email" /></label>
         <label>عنوان آگهی<input name="title" required minlength="5" maxlength="120" placeholder="مثلاً تولیدکننده و صادرکننده خشکبار" /></label>
         <label>نام شرکت یا کسب‌وکار<input name="company_name" required minlength="2" maxlength="160" /></label>
-        <label>دسته‌بندی
-          <select name="category_id"><option value="">انتخاب دسته‌بندی (اختیاری)</option>{categories.results.map((category:any)=><option value={category.id}>{category.name}</option>)}</select>
-        </label>
-        <label>شرح فعالیت<textarea name="description" required minlength="30" maxlength="5000" rows="6" placeholder="زمینه فعالیت، محصولات، ظرفیت تأمین و مزیت‌های کسب‌وکار را توضیح دهید."></textarea></label>
+        <label>دسته‌بندی<select name="category_id"><option value="">انتخاب دسته‌بندی (اختیاری)</option>{categories.results.map((category:any)=><option value={category.id}>{category.name}</option>)}</select></label>
+        <label>شرح فعالیت<textarea name="description" required minlength="30" maxlength="5000" rows="6"></textarea></label>
         <label>کشور<input name="country" required maxlength="80" /></label>
         <label>شهر<input name="city" maxlength="80" /></label>
         <label>شماره تماس<input name="contact_phone" type="tel" required maxlength="30" autocomplete="tel" /></label>
         <label>شماره واتساپ (اختیاری)<input name="whatsapp" type="tel" maxlength="30" /></label>
-        <button class="button" type="submit">ثبت درخواست آگهی</button>
+        <button class="button" type="submit">ثبت درخواست و دریافت کد رهگیری</button>
         <p id="result" role="status" aria-live="polite"></p>
       </form>
     </div></section>
+    <div id="payment-modal" hidden style="position:fixed;inset:0;z-index:9999;background:#071426bb;align-items:center;justify-content:center;padding:18px">
+      <section class="card" role="dialog" aria-modal="true" aria-labelledby="payment-title" style="width:min(100%,620px);max-height:90vh;overflow:auto">
+        <h2 id="payment-title">درخواست شما ثبت شد</h2><p>کد رهگیری را برای پیگیری نزد خود نگه دارید.</p>
+        <p>کد رهگیری: <strong id="tracking-code" dir="ltr"></strong> <button type="button" id="copy-code" class="button button-secondary">کپی کد</button></p>
+        <p>مبلغ قابل پرداخت: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong></p>
+        <div id="payment-details"></div>
+        <p class="muted">پس از واریز، رسید و کد رهگیری را به واتساپ جالوکس ارسال کنید. انتشار آگهی منوط به تأیید پرداخت و بررسی محتوا توسط مدیر است.</p>
+        <a id="send-receipt" class="button" target="_blank" rel="noopener noreferrer">ارسال رسید در واتساپ</a>
+        <a id="track-link" class="button button-secondary" style="margin-inline-start:8px">پیگیری درخواست</a>
+        <button type="button" id="close-modal" class="button button-outline" style="margin-top:12px">بستن</button>
+      </section>
+    </div>
   </main>
   <Footer />
   <script>
-    const form = document.querySelector("#ad-form");
-    form?.addEventListener("submit", async (event) => {
+    const form=document.querySelector<HTMLFormElement>("#ad-form");
+    const modal=document.querySelector<HTMLElement>("#payment-modal");
+    const output=document.querySelector<HTMLElement>("#result");
+    const submitButton=form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    form?.addEventListener("submit",async(event)=>{
       event.preventDefault();
-      const button = form.querySelector('button[type="submit"]');
-      const output = document.querySelector("#result");
-      const data = Object.fromEntries(new FormData(form).entries());
-      if (button) button.disabled = true;
-      if (output) output.textContent = "در حال ثبت درخواست…";
-      try {
-        const response = await fetch("/api/ads", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(data)
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          if (output) output.textContent = result.error || "ثبت آگهی انجام نشد. اطلاعات را بررسی کنید.";
-          if (button) button.disabled = false;
-          return;
+      if(submitButton)submitButton.disabled=true;
+      if(output)output.textContent="در حال ثبت درخواست…";
+      try{
+        const response=await fetch("/api/ads",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});
+        const result=await response.json() as {error?:string;tracking_code?:string;payment?:{card_holder?:string;card_number?:string;iban?:string}};
+        if(!response.ok||!result.tracking_code)throw new Error(result.error||"ثبت درخواست انجام نشد.");
+        const code=result.tracking_code;
+        const codeNode=document.querySelector<HTMLElement>("#tracking-code");
+        if(codeNode)codeNode.textContent=code;
+        const details=document.querySelector<HTMLElement>("#payment-details");
+        if(details){
+          const p=result.payment||{};
+          details.replaceChildren();
+          const lines=[["صاحب حساب",p.card_holder],["شماره کارت",p.card_number],["شماره شبا",p.iban]].filter((x)=>x[1]);
+          if(lines.length){const h=document.createElement("h3");h.textContent="اطلاعات پرداخت";details.append(h);for(const [label,value] of lines){const row=document.createElement("p");row.textContent=label+": "+value;details.append(row);}}
+          else details.textContent="اطلاعات پرداخت هنوز تنظیم نشده است؛ پیش از واریز با پشتیبانی جالوکس تماس بگیرید.";
         }
-        if (!result.id) {
-          if (output) output.textContent = "درخواست ثبت شد اما شناسه پیگیری دریافت نشد. با پشتیبانی تماس بگیرید.";
-          if (button) button.disabled = false;
-          return;
-        }
-        window.location.assign("/payment/instructions/?ad=" + encodeURIComponent(result.id));
-      } catch {
-        if (output) output.textContent = "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.";
-        if (button) button.disabled = false;
-      }
+        const track=document.querySelector<HTMLAnchorElement>("#track-link");
+        if(track)track.href="/payment/instructions/?tracking="+encodeURIComponent(code);
+        const wa=document.querySelector<HTMLAnchorElement>("#send-receipt");
+        if(wa)wa.href="https://wa.me/989143403431?text="+encodeURIComponent("سلام، رسید پرداخت آگهی جالوکس با کد رهگیری "+code+" را ارسال می‌کنم.");
+        if(modal){modal.hidden=false;modal.style.display="flex";}
+        if(output)output.textContent="";
+      }catch(error){if(output)output.textContent=error instanceof Error?error.message:"خطای ارتباط با سرور.";if(submitButton)submitButton.disabled=false;}
     });
+    document.querySelector("#close-modal")?.addEventListener("click",()=>{if(modal){modal.hidden=true;modal.style.display="none";}});
+    document.querySelector("#copy-code")?.addEventListener("click",async()=>{const code=document.querySelector("#tracking-code")?.textContent||"";try{await navigator.clipboard.writeText(code);}catch{}});
   </script>
 </MainLayout>
