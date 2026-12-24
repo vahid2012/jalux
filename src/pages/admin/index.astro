@@ -1,8 +1,35 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";
 if(!Astro.locals.user||Astro.locals.user.role!=="admin")return new Response("دسترسی غیرمجاز",{status:403});
-const pending=await Astro.locals.runtime.env.DB.prepare("SELECT id,title,company_name,payment_status,approval_status,created_at FROM ads WHERE approval_status IN ('pending','rejected') OR payment_status IN ('unpaid','pending_review','rejected') ORDER BY created_at LIMIT 100").all();
+const pending=await Astro.locals.runtime.env.DB.prepare("SELECT id,title,company_name,description,country,city,contact_name,contact_email,contact_phone,whatsapp,payment_status,approval_status,created_at FROM ads WHERE approval_status IN ('pending','rejected') OR payment_status IN ('unpaid','pending_review','rejected') ORDER BY created_at LIMIT 100").all();
 ---
-<MainLayout title="مدیریت | جالوکس"><Header/><main class="section"><div class="container"><h1>پنل مدیریت</h1><p class="muted">برای انتشار، ابتدا پرداخت و سپس محتوای آگهی را تأیید کنید.</p>{pending.results.length?<div class="cards">{pending.results.map((a:any)=><article class="card"><h3>{a.title}</h3><p>{a.company_name}</p><p>پرداخت: {a.payment_status} · محتوا: {a.approval_status}</p><small>شناسه: {a.id}</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="button" data-action="payment-approved" data-id={a.id}>تأیید پرداخت</button><button class="button button-outline" data-action="payment-rejected" data-id={a.id}>رد پرداخت</button><button class="button" data-action="ad-approved" data-id={a.id}>تأیید و انتشار آگهی</button><button class="button button-outline" data-action="ad-rejected" data-id={a.id}>رد آگهی</button></div></article>)}</div>:<p>موردی برای بررسی وجود ندارد.</p>}<p id="admin-result" role="status"></p></div></main><Footer/><script>
-document.querySelectorAll<HTMLButtonElement>("button[data-action]").forEach(b=>b.addEventListener("click",async()=>{const action=b.dataset.action||"",id=b.dataset.id||"",isPayment=action.startsWith("payment-"),decision=action.endsWith("approved")?"approved":"rejected";const endpoint=isPayment?`/api/admin/ads/${id}/payment`:`/api/admin/ads/${id}/review`;const out=document.querySelector("#admin-result");if(!confirm("از ثبت این تصمیم مطمئن هستید؟"))return;const r=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({decision})});const d=(await r.json().catch(()=>({}))) as {error?:string};if(out)out.textContent=d.error|| (r.ok?"تصمیم ثبت شد؛ صفحه را تازه‌سازی کنید.":"عملیات انجام نشد.");}));
+<MainLayout title="مدیریت آگهی‌ها | جالوکس"><Header/><main class="section"><div class="container"><h1>پنل مدیریت آگهی‌ها</h1><p class="muted">اطلاعات را ویرایش کنید؛ برای انتشار، ابتدا پرداخت و سپس محتوای آگهی را تأیید کنید.</p>
+{pending.results.length?<div class="cards">{pending.results.map((a:any)=><article class="card" data-ad-card data-id={a.id}>
+<h3>{a.title}</h3><p>{a.company_name}</p><p>متقاضی: {a.contact_name} · تماس: {a.contact_phone}</p>{a.contact_email&&<p>ایمیل: {a.contact_email}</p>}<p>پرداخت: {a.payment_status} · محتوا: {a.approval_status}</p><small>کد رهگیری: {a.tracking_code||a.id}</small>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+<button class="button button-secondary" data-action="edit" data-id={a.id} data-title={a.title} data-company={a.company_name} data-description={a.description} data-country={a.country} data-city={a.city||""} data-contact-name={a.contact_name||""} data-contact-email={a.contact_email||""} data-phone={a.contact_phone} data-whatsapp={a.whatsapp||""}>ویرایش اطلاعات</button>
+<button class="button" data-action="payment-approved" data-id={a.id}>تأیید پرداخت</button><button class="button button-outline" data-action="payment-rejected" data-id={a.id}>رد پرداخت</button>
+<button class="button" data-action="ad-approved" data-id={a.id}>تأیید و انتشار آگهی</button><button class="button button-outline" data-action="ad-rejected" data-id={a.id}>رد آگهی</button>
+</div></article>)}</div>:<p>موردی برای بررسی وجود ندارد.</p>}
+<p id="admin-result" role="status" aria-live="polite"></p></div></main><Footer/><script>
+document.querySelectorAll<HTMLButtonElement>("button[data-action]").forEach((b)=>b.addEventListener("click",async()=>{
+ const action=b.dataset.action||"",id=b.dataset.id||"",out=document.querySelector<HTMLElement>("#admin-result");
+ if(action==="edit"){
+  const fields:[string,string,string][]=[["title","عنوان آگهی",b.dataset.title||""],["company","نام شرکت",b.dataset.company||""],["description","شرح فعالیت",b.dataset.description||""],["country","کشور",b.dataset.country||""],["city","شهر",b.dataset.city||""],["contactName","نام مسئول",b.dataset.contactName||""],["contactEmail","ایمیل",b.dataset.contactEmail||""],["phone","شماره تماس",b.dataset.phone||""],["whatsapp","واتساپ",b.dataset.whatsapp||""]];
+  const values:Record<string,string>={};
+  for(const [key,label,value] of fields){const next=window.prompt(label,value);if(next===null)return;values[key]=next;}
+  const response=await fetch("/api/admin/ads/"+encodeURIComponent(id),{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify({title:values.title,company_name:values.company,description:values.description,country:values.country,city:values.city,contact_name:values.contactName,contact_email:values.contactEmail,contact_phone:values.phone,whatsapp:values.whatsapp})});
+  const data=await response.json().catch(()=>({}));
+  if(out)out.textContent=data.error||(response.ok?"اطلاعات آگهی ویرایش شد.":"ویرایش انجام نشد.");
+  if(response.ok)window.location.reload();
+  return;
+ }
+ const isPayment=action.startsWith("payment-"),decision=action.endsWith("approved")?"approved":"rejected";
+ const endpoint=isPayment?"/api/admin/ads/"+id+"/payment":"/api/admin/ads/"+id+"/review";
+ if(!window.confirm("از ثبت این تصمیم مطمئن هستید؟"))return;
+ const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({decision})});
+ const data=await response.json().catch(()=>({}));
+ if(out)out.textContent=data.error||(response.ok?"تصمیم ثبت شد؛ صفحه تازه‌سازی می‌شود.":"عملیات انجام نشد.");
+ if(response.ok)window.location.reload();
+}));
 </script></MainLayout>
