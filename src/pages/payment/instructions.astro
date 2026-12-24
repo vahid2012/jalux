@@ -1,0 +1,4 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";import {siteConfig} from "../../config/site";const e=Astro.locals.runtime.env;
+---
+<MainLayout title="راهنمای پرداخت | جالوکس"><Header/><main class="section"><div class="container content"><h1>راهنمای پرداخت</h1><div class="form-note">تعرفه ثبت آگهی: {siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان برای ۳۶۵ روز.</div><div class="card"><h2>اطلاعات انتقال وجه</h2><p>صاحب حساب: {e.PAYMENT_CARD_HOLDER||"تنظیم نشده"}</p><p>شماره کارت: {e.PAYMENT_CARD_NUMBER||"تنظیم نشده"}</p><p>شماره شبا: {e.PAYMENT_IBAN||"تنظیم نشده"}</p></div><p>پس از انتقال وجه، رسید را از طریق واتساپ رسمی جالوکس ارسال کنید. فایل رسید در سایت آپلود نمی‌شود. انتشار فقط پس از تأیید پرداخت و محتوای آگهی توسط مدیریت انجام می‌شود.</p></div></main><Footer/></MainLayout>
