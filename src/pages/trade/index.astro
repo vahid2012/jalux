@@ -1,0 +1,13 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+---
+<MainLayout title="جالوکس تجارت | معرفی فعالان تجاری">
+  <Header />
+  <main><section class="page-hero"><div class="container"><span class="eyebrow">JALUX TRADE</span><h1>جالوکس تجارت</h1><p class="muted">فضایی برای معرفی کسب‌وکارها و توسعه ارتباطات تجاری.</p></div></section>
+  <section class="section"><div class="container"><div class="cards">
+    {["تولیدکنندگان و کارخانه‌ها","صادرکنندگان","واردکنندگان","تأمین‌کنندگان و عمده‌فروشان","شرکت‌های بازرگانی","خدمات تجاری"].map((item)=><article class="card"><h3>{item}</h3><p>معرفی و دسته‌بندی فعالان این حوزه در جالوکس.</p></article>)}
+  </div><div class="cta" style="margin-top:28px"><div><h2>معرفی کسب‌وکار شما</h2><p class="muted">تعرفه پایه ثبت آگهی برای ۳۶۵ روز، ۶ میلیون تومان است.</p></div><a class="button" href="/submit-ad/">درخواست ثبت آگهی</a></div></div></section></main>
+  <Footer />
+</MainLayout>
