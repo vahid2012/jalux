@@ -1,7 +1,7 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";
 if(!Astro.locals.user||Astro.locals.user.role!=="admin")return new Response("دسترسی غیرمجاز",{status:403});
-const pending=await Astro.locals.runtime.env.DB.prepare("SELECT id,title,company_name,description,country,city,contact_name,contact_email,contact_phone,whatsapp,payment_status,approval_status,created_at FROM ads WHERE approval_status IN ('pending','rejected') OR payment_status IN ('unpaid','pending_review','rejected') ORDER BY created_at LIMIT 100").all();
+const pending=await Astro.locals.runtime.env.DB.prepare("SELECT id,title,company_name,description,country,city,contact_name,contact_email,contact_phone,whatsapp,tracking_code,payment_status,approval_status,created_at FROM ads WHERE approval_status IN ('pending','rejected') OR payment_status IN ('unpaid','pending_review','rejected') ORDER BY created_at LIMIT 100").all();
 ---
 <MainLayout title="مدیریت آگهی‌ها | جالوکس"><Header/><main class="section"><div class="container"><h1>پنل مدیریت آگهی‌ها</h1><p class="muted">اطلاعات را ویرایش کنید؛ برای انتشار، ابتدا پرداخت و سپس محتوای آگهی را تأیید کنید.</p>
 {pending.results.length?<div class="cards">{pending.results.map((a:any)=><article class="card" data-ad-card data-id={a.id}>
