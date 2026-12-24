@@ -1,7 +1,52 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";
-if(!Astro.locals.user)return Astro.redirect("/login/");
-const rows=await Astro.locals.runtime.env.DB.prepare("SELECT id,slug,title,payment_status,approval_status,expires_at,created_at FROM ads WHERE owner_user_id=? ORDER BY created_at DESC").bind(Astro.locals.user.id).all();
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
 import JaluxIllustration from "../../components/JaluxIllustration.astro";
+if (!Astro.locals.user) return Astro.redirect("/login/?next=%2Faccount%2F");
+const rows = await Astro.locals.runtime.env.DB.prepare(
+  "SELECT id,slug,title,payment_status,approval_status,expires_at,created_at FROM ads WHERE owner_user_id=? ORDER BY created_at DESC"
+).bind(Astro.locals.user.id).all();
+const paymentLabel:Record<string,string> = { unpaid:"در انتظار پرداخت", pending_review:"در انتظار بررسی پرداخت", approved:"پرداخت تأیید شده", rejected:"پرداخت رد شده" };
+const approvalLabel:Record<string,string> = { draft:"پیش‌نویس", pending:"در انتظار بررسی محتوا", approved:"منتشر شده", rejected:"نیازمند اصلاح / رد شده", expired:"منقضی شده" };
 ---
-<MainLayout title="حساب کاربری | جالوکس"><Header/><main class="section"><div class="container"><JaluxIllustration tone="trade" title="پنل کسب‌وکار شما" subtitle="مدیریت آگهی‌ها در جالوکس" /></div><div class="container"><h1>حساب کاربری</h1><p>خوش آمدید، {Astro.locals.user.full_name}</p><a class="button" href="/submit-ad/">ثبت آگهی جدید</a><h2 style="margin-top:35px">آگهی‌های من</h2>{rows.results.length?<div class="cards">{rows.results.map((ad:any)=><article class="card"><h3>{ad.title}</h3><p>پرداخت: {ad.payment_status} · بررسی: {ad.approval_status}</p><a class="text-link" href={`/trade/ad/${ad.slug}/`}>مشاهده آگهی</a></article>)}</div>:<p class="muted">هنوز آگهی ثبت نکرده‌اید.</p>}</div></main><Footer/></MainLayout>
+<MainLayout title="حساب کاربری و آگهی‌های من | جالوکس" description="پیگیری وضعیت آگهی‌ها و مدیریت حساب کاربری در جالوکس.">
+  <Header />
+  <main class="section">
+    <div class="container"><JaluxIllustration tone="trade" title="پنل کسب‌وکار شما" subtitle="مدیریت آگهی‌ها و پیگیری درخواست‌ها در جالوکس" /></div>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <div><h1>حساب کاربری</h1><p>خوش آمدید، {Astro.locals.user.full_name}</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="button" href="/submit-ad/">ثبت آگهی جدید</a>
+          <button class="button button-secondary" id="logout-button" type="button">خروج از حساب</button>
+        </div>
+      </div>
+      <h2 style="margin-top:35px">آگهی‌های من</h2>
+      {rows.results.length ? <div class="cards">{rows.results.map((ad:any)=><article class="card">
+        <h3>{ad.title}</h3>
+        <p>وضعیت پرداخت: <strong>{paymentLabel[ad.payment_status] || ad.payment_status}</strong></p>
+        <p>وضعیت آگهی: <strong>{approvalLabel[ad.approval_status] || ad.approval_status}</strong></p>
+        {ad.approval_status === "approved" && ad.payment_status === "approved"
+          ? <p><a class="text-link" href={`/trade/ad/${ad.slug}/`}>مشاهده آگهی منتشرشده ←</a></p>
+          : <p class="muted">این آگهی هنوز عمومی نشده است.</p>}
+        {ad.payment_status !== "approved" && <p><a class="text-link" href={`/payment/instructions/?ad=${encodeURIComponent(ad.id)}`}>مشاهده راهنمای پرداخت و ادامه فرایند ←</a></p>}
+        {ad.expires_at && <small>اعتبار تا: {new Date(ad.expires_at).toLocaleDateString("fa-IR")}</small>}
+      </article>)}</div> : <div class="card"><p class="muted">هنوز آگهی ثبت نکرده‌اید. برای معرفی کسب‌وکار خود، ثبت آگهی را آغاز کنید.</p><a class="button" href="/submit-ad/">ثبت اولین آگهی</a></div>}
+      <p id="logout-result" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  <Footer />
+  <script>
+    document.querySelector("#logout-button")?.addEventListener("click", async () => {
+      const output = document.querySelector("#logout-result");
+      try {
+        const response = await fetch("/api/auth/logout", { method: "POST" });
+        if (!response.ok) throw new Error("logout");
+        window.location.assign("/");
+      } catch {
+        if (output) output.textContent = "خروج انجام نشد. لطفاً دوباره تلاش کنید.";
+      }
+    });
+  </script>
+</MainLayout>
