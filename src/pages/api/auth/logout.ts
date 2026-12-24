@@ -1,0 +1,2 @@
+import type {APIRoute} from "astro";import {clearSessionCookie,revokeSession} from "../../../lib/auth";import {validSameOrigin} from "../../../lib/security";
+export const POST:APIRoute=async({request,locals})=>{if(!validSameOrigin(request,locals.runtime.env.SITE_URL))return new Response("Forbidden",{status:403});await revokeSession(locals.runtime.env.DB,request.headers.get("cookie"));return new Response(JSON.stringify({ok:true}),{headers:{"content-type":"application/json","set-cookie":clearSessionCookie()}})};
