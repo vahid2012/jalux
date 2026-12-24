@@ -20,7 +20,7 @@ const accent = tone === "trade" || tone === "export" ? "#d7b36c" : "#8ca9d5";
   <text x="380" y="194" fill="#d7e0ed" font-size="15" text-anchor="end" font-family="Tahoma,Arial">{subtitle}</text>
   <g fill="none" stroke={accent} stroke-width="3"><circle cx="180" cy="278" r="25"/><path d="M168 278h24M180 266v24"/><circle cx="300" cy="278" r="25"/><path d="M287 278l9 9 17-19"/></g>
   <text x="450" y="312" fill="#fff" font-size="17" text-anchor="middle" font-family="Tahoma,Arial" font-weight="700">جالوکس | JALUX</text>
-  <text x="450" y="337" fill="#e5edf7" font-size="14" text-anchor="middle" font-family="Tahoma,Arial">{siteConfig.domain.replace(/^https?:\\/\\//, "")} | تلفن دفتر: {siteConfig.officePhone}</text>
+  <text x="450" y="337" fill="#e5edf7" font-size="14" text-anchor="middle" font-family="Tahoma,Arial">{siteConfig.domain.replace("https://", "").replace("http://", "")} | تلفن دفتر: {siteConfig.officePhone}</text>
 </svg>
 </div>
 <style>.jalux-visual{width:100%;max-width:920px;margin:26px auto 34px}.jalux-visual svg{display:block;width:100%;height:auto;border-radius:30px}.jalux-visual text{user-select:none}@media(max-width:600px){.jalux-visual{margin:18px auto 24px}}</style>
