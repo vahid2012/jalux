@@ -1,5 +1,54 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";import {siteConfig} from "../../config/site";const e=Astro.locals.runtime.env;const wa=(e.WHATSAPP_NUMBER||siteConfig.whatsapp).replace(/\D/g,"").replace(/^0/,"98");const adId=Astro.url.searchParams.get("ad");const ad=adId&&Astro.locals.user?await e.DB.prepare("SELECT id,title,company_name FROM ads WHERE id=? AND owner_user_id=?").bind(adId,Astro.locals.user.id).first<any>():null;
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { siteConfig } from "../../config/site";
 import JaluxIllustration from "../../components/JaluxIllustration.astro";
+if (!Astro.locals.user) return Astro.redirect("/login/?next=" + encodeURIComponent(Astro.url.pathname + Astro.url.search));
+const env = Astro.locals.runtime.env;
+const whatsapp = (env.WHATSAPP_NUMBER || siteConfig.whatsapp).replace(/\\D/g, "").replace(/^0/, "98");
+const adId = Astro.url.searchParams.get("ad");
+const ad = adId ? await env.DB.prepare(
+  "SELECT id,slug,title,company_name,payment_status,approval_status FROM ads WHERE id=? AND owner_user_id=?"
+).bind(adId, Astro.locals.user.id).first<any>() : null;
+if (adId && !ad) return Astro.redirect("/account/");
+const cardHolder = env.PAYMENT_CARD_HOLDER || "";
+const cardNumber = env.PAYMENT_CARD_NUMBER || "";
+const iban = env.PAYMENT_IBAN || "";
+const paymentConfigured = Boolean(cardHolder || cardNumber || iban);
 ---
-<MainLayout title="راهنمای پرداخت | جالوکس"><Header/><main class="section"><div class="container"><JaluxIllustration tone="trade" title="راهنمای پرداخت جالوکس" subtitle="پشتیبانی تلفنی: 04433465524" /></div><div class="container content"><h1>راهنمای پرداخت</h1><div class="form-note">تعرفه ثبت آگهی: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong> برای ۳۶۵ روز.</div>{ad&&<div class="card"><h2>آگهی شما</h2><p>{ad.title} — {ad.company_name}</p><p>شناسه پیگیری: <strong>{ad.id}</strong></p></div>}<div class="card"><h2>اطلاعات انتقال وجه</h2><p>صاحب حساب: {e.PAYMENT_CARD_HOLDER||"تنظیم نشده"}</p><p>شماره کارت: {e.PAYMENT_CARD_NUMBER||"تنظیم نشده"}</p><p>شماره شبا: {e.PAYMENT_IBAN||"تنظیم نشده"}</p></div><p>پس از انتقال وجه، رسید و شناسه آگهی را از طریق واتساپ رسمی جالوکس ارسال کنید. فایل رسید در سایت آپلود نمی‌شود. انتشار فقط پس از تأیید پرداخت و محتوای آگهی توسط مدیریت انجام می‌شود.</p>{wa?<a class="button" href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">ارسال رسید در واتساپ</a>:<p class="form-note">شماره واتساپ هنوز در تنظیمات Cloudflare ثبت نشده است.</p>}</div></main><Footer/></MainLayout>
+<MainLayout title="راهنمای پرداخت آگهی | جالوکس" description="راهنمای پرداخت و پیگیری درخواست انتشار آگهی تجاری در جالوکس.">
+  <Header />
+  <main class="section">
+    <div class="container"><JaluxIllustration tone="trade" title="راهنمای پرداخت جالوکس" subtitle="پشتیبانی تلفنی: 04433465524" /></div>
+    <div class="container content">
+      <h1>راهنمای پرداخت آگهی</h1>
+      <p>تعرفه انتشار آگهی: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong> برای {siteConfig.adDurationDays.toLocaleString("fa-IR")} روز.</p>
+      {ad ? <>
+        <div class="card">
+          <h2>درخواست شما</h2>
+          <p>{ad.title} — {ad.company_name}</p>
+          <p>شناسه پیگیری: <strong>{ad.id}</strong></p>
+          <p>وضعیت پرداخت: <strong>{ad.payment_status === "approved" ? "تأیید شده" : ad.payment_status === "pending_review" ? "در انتظار بررسی" : ad.payment_status === "rejected" ? "رد شده" : "در انتظار پرداخت"}</strong></p>
+          <p>وضعیت محتوا: <strong>{ad.approval_status === "approved" ? "منتشر شده" : ad.approval_status === "rejected" ? "نیازمند اصلاح / رد شده" : "در انتظار بررسی"}</strong></p>
+        </div>
+        {ad.payment_status === "approved" ? <div class="form-note">پرداخت این آگهی تأیید شده است. برای مشاهده وضعیت انتشار به <a class="text-link" href="/account/">حساب کاربری</a> مراجعه کنید.</div> : <>
+          {paymentConfigured ? <div class="card">
+            <h2>اطلاعات انتقال وجه</h2>
+            {cardHolder && <p>صاحب حساب: <strong>{cardHolder}</strong></p>}
+            {cardNumber && <p>شماره کارت: <strong dir="ltr">{cardNumber}</strong></p>}
+            {iban && <p>شماره شبا: <strong dir="ltr">{iban}</strong></p>}
+          </div> : <div class="form-note">اطلاعات پرداخت هنوز در تنظیمات محیطی سایت ثبت نشده است. پیش از واریز وجه با پشتیبانی جالوکس تماس بگیرید.</div>}
+          <p>پس از انتقال وجه، تصویر رسید و شناسه پیگیری آگهی را از طریق واتساپ رسمی جالوکس ارسال کنید. فایل رسید در سایت بارگذاری نمی‌شود. مدیریت پس از بررسی رسید، پرداخت و محتوای آگهی را تأیید می‌کند.</p>
+          {whatsapp && <a class="button" href={`https://wa.me/${whatsapp}?text=${encodeURIComponent("سلام، رسید پرداخت آگهی جالوکس با شناسه " + ad.id + " را ارسال می‌کنم.")}`} target="_blank" rel="noopener noreferrer">ارسال رسید و شناسه آگهی در واتساپ</a>}
+        </>}
+      </> : <div class="card">
+        <h2>پرداخت آگهی</h2>
+        <p>برای مشاهده راهنمای پرداخت اختصاصی، ابتدا آگهی خود را ثبت کنید.</p>
+        <a class="button" href="/submit-ad/">ثبت آگهی تجاری</a>
+      </div>}
+      <p class="muted">پشتیبانی: <a href="tel:04433465524">04433465524</a></p>
+    </div>
+  </main>
+  <Footer />
+</MainLayout>
