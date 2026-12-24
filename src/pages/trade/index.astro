@@ -1,6 +1,61 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";
-const ads=await Astro.locals.runtime.env.DB.prepare("SELECT slug,title,company_name,description,country,city FROM ads WHERE approval_status='approved' AND payment_status='approved' AND julianday(expires_at)>julianday('now') ORDER BY published_at DESC LIMIT 30").all();
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
 import JaluxIllustration from "../../components/JaluxIllustration.astro";
+import { siteConfig } from "../../config/site";
+
+const q = Astro.url.searchParams.get("q")?.trim().slice(0, 100) || "";
+const country = Astro.url.searchParams.get("country")?.trim().slice(0, 80) || "";
+const categories = await Astro.locals.runtime.env.DB.prepare(
+  "SELECT c.id,c.name,c.slug,c.description,COUNT(a.id) AS ad_count FROM categories c LEFT JOIN ads a ON a.category_id=c.id AND a.approval_status='approved' AND a.payment_status='approved' AND julianday(a.expires_at)>julianday('now') WHERE c.is_active=1 GROUP BY c.id ORDER BY c.sort_order,c.name"
+).all();
+let sql = "SELECT slug,title,company_name,description,country,city,category_id FROM ads WHERE approval_status='approved' AND payment_status='approved' AND julianday(expires_at)>julianday('now')";
+const binds: string[] = [];
+if (q) { sql += " AND (title LIKE ? OR company_name LIKE ? OR description LIKE ?)"; binds.push(`%${q}%`, `%${q}%`, `%${q}%`); }
+if (country) { sql += " AND country LIKE ?"; binds.push(`%${country}%`); }
+sql += " ORDER BY published_at DESC LIMIT 60";
+let statement = Astro.locals.runtime.env.DB.prepare(sql);
+if (binds.length) statement = statement.bind(...binds);
+const ads = await statement.all();
 ---
-<MainLayout title="جالوکس تجارت | معرفی فعالان تجاری" description="معرفی تولیدکنندگان، صادرکنندگان، واردکنندگان و تأمین‌کنندگان در جالوکس تجارت."><Header/><main><section class="page-hero"><div class="container"><span class="eyebrow">JALUX TRADE</span><h1>جالوکس تجارت</h1><p class="muted">فضایی برای معرفی کسب‌وکارها و توسعه ارتباطات تجاری.</p></div></section><div class="container"><JaluxIllustration tone="trade" title="شبکه فعالان تجاری" subtitle="معرفی تولیدکنندگان و تأمین‌کنندگان" /></div><section class="section"><div class="container"><div class="cards">{["تولیدکنندگان و کارخانه‌ها","صادرکنندگان","واردکنندگان","تأمین‌کنندگان و عمده‌فروشان","شرکت‌های بازرگانی","خدمات تجاری"].map(item=><article class="card"><h3>{item}</h3><p>معرفی و دسته‌بندی فعالان این حوزه در جالوکس.</p></article>)}</div><h2 style="margin-top:48px">آگهی‌های منتشرشده</h2>{ads.results.length?<div class="cards">{ads.results.map((ad:any)=><article class="card"><h3>{ad.title}</h3><p>{ad.company_name} · {ad.city?ad.city+"، ":""}{ad.country}</p><p>{String(ad.description).slice(0,160)}...</p><a class="text-link" href={`/trade/ad/${ad.slug}/`}>مشاهده جزئیات ←</a></article>)}</div>:<p class="muted">در حال حاضر آگهی تأییدشده‌ای برای نمایش وجود ندارد.</p>}<div class="cta" style="margin-top:28px"><div><h2>معرفی کسب‌وکار شما</h2><p class="muted">تعرفه پایه ثبت آگهی برای ۳۶۵ روز، ۶ میلیون تومان است.</p></div><a class="button" href="/submit-ad/">درخواست ثبت آگهی</a></div></div></section></main><Footer/></MainLayout>
+<MainLayout title="جالوکس تجارت | بازار معرفی تولیدکنندگان، تأمین‌کنندگان و بازرگانان" description="در جالوکس تجارت، تولیدکنندگان، صادرکنندگان، واردکنندگان و تأمین‌کنندگان را پیدا کنید؛ آگهی‌های تجاری تأییدشده را بر اساس حوزه فعالیت و کشور جست‌وجو کنید.">
+  <Header />
+  <main>
+    <section class="page-hero"><div class="container">
+      <span class="eyebrow">JALUX TRADE · بازار ارتباطات تجاری</span>
+      <h1>تأمین‌کننده و شریک تجاری مناسب را پیدا کنید</h1>
+      <p class="muted">جالوکس تجارت بستری برای معرفی حرفه‌ای کسب‌وکارها، تولیدکنندگان، صادرکنندگان، واردکنندگان و عمده‌فروشان است؛ تا مسیر آشنایی و شروع مذاکره تجاری کوتاه‌تر شود.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <a class="button" href="/submit-ad/">معرفی کسب‌وکار من</a>
+        <a class="button button-secondary" href="/trade/categories/">مرور دسته‌بندی‌ها</a>
+      </div>
+    </div></section>
+    <div class="container"><JaluxIllustration tone="trade" title="شبکه فعالان تجاری" subtitle="از معرفی توانمندی تا آغاز ارتباط تجاری" /></div>
+    <section class="section"><div class="container">
+      <h2>جست‌وجوی آگهی‌های تجاری</h2>
+      <p class="muted">نام شرکت، محصول، خدمت یا کشور موردنظر را وارد کنید. فقط آگهی‌های تأییدشده و دارای اعتبار نمایش داده می‌شوند.</p>
+      <form method="get" action="/trade/" class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0">
+        <label>عبارت جست‌وجو<input name="q" value={q} placeholder="مثلاً خشکبار، فولاد، تأمین‌کننده" maxlength="100" /></label>
+        <label>کشور<input name="country" value={country} placeholder="مثلاً ایران" maxlength="80" /></label>
+        <div style="display:flex;align-items:end;gap:8px"><button class="button" type="submit">جست‌وجو</button><a class="text-link" href="/trade/">پاک‌کردن</a></div>
+      </form>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <h2>{q || country ? "نتایج جست‌وجو" : "آخرین آگهی‌های منتشرشده"}</h2>
+        <a class="text-link" href="/trade/categories/">همه دسته‌بندی‌ها ←</a>
+      </div>
+      {ads.results.length ? <div class="cards">{ads.results.map((ad:any)=><article class="card">
+        <span class="eyebrow">آگهی تأییدشده</span><h3>{ad.title}</h3>
+        <p><strong>{ad.company_name}</strong></p>
+        <p class="muted">{[ad.city,ad.country].filter(Boolean).join("، ")}</p>
+        <p>{String(ad.description).slice(0,170)}{String(ad.description).length>170?"…":""}</p>
+        <a class="text-link" href={`/trade/ad/${ad.slug}/`}>مشاهده معرفی و اطلاعات تماس ←</a>
+      </article>)}</div> : <p class="muted">در حال حاضر آگهی تأییدشده‌ای با این مشخصات وجود ندارد. می‌توانید جست‌وجو را تغییر دهید یا از طریق فرم ثبت آگهی، کسب‌وکار خود را معرفی کنید.</p>}
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>دسته‌بندی‌های تجاری</h2><p class="muted">فعالان اقتصادی را بر اساس حوزه کاری پیدا کنید.</p>
+      <div class="cards">{categories.results.map((c:any)=><article class="card"><h3>{c.name}</h3><p>{c.description}</p><p class="muted">{Number(c.ad_count).toLocaleString("fa-IR")} آگهی فعال</p><a class="text-link" href={`/trade/category/${c.slug}/`}>مشاهده آگهی‌های این حوزه ←</a></article>)}</div>
+    </div></section>
+    <section class="section"><div class="container"><div class="cta"><div><h2>کسب‌وکار شما باید دیده شود</h2><p class="muted">با ثبت آگهی، توانمندی‌ها و اطلاعات تماس تجاری خود را در معرض دید مخاطبان مرتبط قرار دهید.</p><p class="muted">تعرفه پایه: {siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان برای {siteConfig.adDurationDays.toLocaleString("fa-IR")} روز؛ انتشار پس از تأیید پرداخت و محتوا.</p></div><a class="button" href="/submit-ad/">ثبت آگهی تجاری</a></div></div></section>
+  </main><Footer />
+</MainLayout>
