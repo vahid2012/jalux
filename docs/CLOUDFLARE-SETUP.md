@@ -24,7 +24,6 @@ npx wrangler d1 migrations apply jalux-db --remote
 - `PAYMENT_CARD_HOLDER`: نام صاحب حساب
 - `PAYMENT_CARD_NUMBER`: شماره کارت
 - `PAYMENT_IBAN`: شماره شبا
-- `ADMIN_EMAIL`: برای مستندسازی و هماهنگی؛ نقش مدیر از ستون users.role خوانده می‌شود.
 
 اطلاعات بانکی و تماس را فقط با مقادیر متعلق به مجموعه تنظیم کنید. هیچ مقدار نمونه‌ای را در Production باقی نگذارید.
 
