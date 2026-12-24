@@ -12,3 +12,6 @@ CREATE TABLE IF NOT EXISTS admin_logs(id TEXT PRIMARY KEY,admin_user_id TEXT NOT
 CREATE TABLE IF NOT EXISTS service_requests(id TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL,phone TEXT,service_type TEXT NOT NULL,message TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','contacted','closed')),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
 INSERT OR IGNORE INTO settings(key,value) VALUES('ad_price_toman','6000000'),('ad_duration_days','365');
+
+CREATE TABLE IF NOT EXISTS request_limits(id TEXT PRIMARY KEY,scope TEXT NOT NULL,ip_hash TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_request_limits_scope_ip ON request_limits(scope,ip_hash,created_at);
