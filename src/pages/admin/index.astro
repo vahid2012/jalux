@@ -1,0 +1,6 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";import Header from "../../components/Header.astro";import Footer from "../../components/Footer.astro";
+if(!Astro.locals.user||Astro.locals.user.role!=="admin")return new Response("دسترسی غیرمجاز",{status:403});
+const pending=await Astro.locals.runtime.env.DB.prepare("SELECT id,title,company_name,payment_status,approval_status,created_at FROM ads WHERE approval_status='pending' OR payment_status='pending_review' ORDER BY created_at LIMIT 100").all();
+---
+<MainLayout title="مدیریت | جالوکس"><Header/><main class="section"><div class="container"><h1>پنل مدیریت</h1><p class="muted">آگهی‌های نیازمند بررسی</p>{pending.results.length?<div class="cards">{pending.results.map((a:any)=><article class="card"><h3>{a.title}</h3><p>{a.company_name}</p><p>پرداخت: {a.payment_status} · محتوا: {a.approval_status}</p><small>شناسه: {a.id}</small></article>)}</div>:<p>موردی برای بررسی وجود ندارد.</p>}</div></main><Footer/></MainLayout>
