@@ -1,10 +1,74 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";import Header from "../components/Header.astro";import Footer from "../components/Footer.astro";import {siteConfig} from "../config/site";
-if(!Astro.locals.user)return Astro.redirect("/login/");
-const categories=await Astro.locals.runtime.env.DB.prepare("SELECT id,name FROM categories WHERE is_active=1 ORDER BY sort_order,name").all();
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { siteConfig } from "../config/site";
 import JaluxIllustration from "../components/JaluxIllustration.astro";
+if (!Astro.locals.user) return Astro.redirect("/login/?next=%2Fsubmit-ad%2F");
+const categories = await Astro.locals.runtime.env.DB.prepare("SELECT id,name FROM categories WHERE is_active=1 ORDER BY sort_order,name").all();
 ---
-<MainLayout title="ثبت آگهی تجاری | جالوکس"><Header/><main><section class="page-hero"><div class="container"><span class="eyebrow">JALUX TRADE</span><h1>ثبت آگهی تجاری</h1><p class="muted">اطلاعات کسب‌وکار خود را وارد کنید. آگهی پس از پرداخت و بررسی مدیریت منتشر می‌شود.</p></div></section><div class="container"><JaluxIllustration tone="trade" title="ثبت آگهی تجاری" subtitle="معرفی کسب‌وکار به مخاطبان مرتبط" /></div><section class="section"><div class="container content"><div class="form-note">تعرفه: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong> برای ۳۶۵ روز. پس از ثبت، راهنمای پرداخت نمایش داده می‌شود. هیچ فایل یا تصویری بارگذاری نمی‌شود.</div><form id="ad-form" class="card" style="display:grid;gap:14px;margin-top:22px"><label>عنوان آگهی<input name="title" required minlength="5" maxlength="120"/></label><label>نام شرکت یا کسب‌وکار<input name="company_name" required maxlength="160"/></label><label>دسته‌بندی<select name="category_id"><option value="">انتخاب دسته‌بندی (اختیاری)</option>{categories.results.map((c:any)=><option value={c.id}>{c.name}</option>)}</select></label><label>شرح فعالیت<textarea name="description" required minlength="30" maxlength="5000" rows="6"></textarea></label><label>کشور<input name="country" required maxlength="80"/></label><label>شهر<input name="city" maxlength="80"/></label><label>شماره تماس<input name="contact_phone" required maxlength="30"/></label><label>شماره واتساپ (اختیاری)<input name="whatsapp" maxlength="30"/></label><button class="button" type="submit">ثبت درخواست آگهی</button><p id="result" role="status"></p></form></div></section></main><Footer/><script>
-const form=document.querySelector<HTMLFormElement>("#ad-form");
-form?.addEventListener("submit",async(e)=>{e.preventDefault();const d=new FormData(form);const payload=Object.fromEntries(d.entries());const out=document.querySelector("#result");if(out)out.textContent="در حال ثبت...";try{const r=await fetch("/api/ads",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)});const j=(await r.json()) as {error?:string;id?:string};if(!r.ok){if(out)out.textContent=j.error||"ثبت درخواست ناموفق بود.";return}if(!j.id){if(out)out.textContent="درخواست ثبت شد اما شناسه آگهی دریافت نشد؛ لطفاً با پشتیبانی تماس بگیرید.";return}location.href="/payment/instructions/?ad="+encodeURIComponent(j.id)}catch{if(out)out.textContent="ارتباط برقرار نشد؛ دوباره تلاش کنید."}});
-</script></MainLayout>
+<MainLayout title="ثبت آگهی تجاری | جالوکس" description="ثبت معرفی تولیدکننده، تأمین‌کننده، صادرکننده و کسب‌وکار در بازار تجاری جالوکس.">
+  <Header />
+  <main>
+    <section class="page-hero"><div class="container">
+      <span class="eyebrow">JALUX TRADE</span>
+      <h1>ثبت آگهی تجاری</h1>
+      <p class="muted">اطلاعات کسب‌وکار خود را ثبت کنید. آگهی پس از بررسی محتوا و تأیید پرداخت منتشر خواهد شد.</p>
+    </div></section>
+    <div class="container"><JaluxIllustration tone="trade" title="ثبت آگهی تجاری" subtitle="معرفی کسب‌وکار به مخاطبان مرتبط" /></div>
+    <section class="section"><div class="container content">
+      <div class="form-note">
+        تعرفه انتشار: <strong>{siteConfig.adPriceToman.toLocaleString("fa-IR")} تومان</strong> برای {siteConfig.adDurationDays.toLocaleString("fa-IR")} روز.
+        پس از ثبت اطلاعات، شناسه آگهی و راهنمای پرداخت نمایش داده می‌شود. امکان بارگذاری فایل یا تصویر در این فرم وجود ندارد.
+      </div>
+      <form id="ad-form" class="card" style="display:grid;gap:14px;margin-top:22px">
+        <label>عنوان آگهی<input name="title" required minlength="5" maxlength="120" placeholder="مثلاً تولیدکننده و صادرکننده خشکبار" /></label>
+        <label>نام شرکت یا کسب‌وکار<input name="company_name" required minlength="2" maxlength="160" /></label>
+        <label>دسته‌بندی
+          <select name="category_id"><option value="">انتخاب دسته‌بندی (اختیاری)</option>{categories.results.map((category:any)=><option value={category.id}>{category.name}</option>)}</select>
+        </label>
+        <label>شرح فعالیت<textarea name="description" required minlength="30" maxlength="5000" rows="6" placeholder="زمینه فعالیت، محصولات، ظرفیت تأمین و مزیت‌های کسب‌وکار را توضیح دهید."></textarea></label>
+        <label>کشور<input name="country" required maxlength="80" /></label>
+        <label>شهر<input name="city" maxlength="80" /></label>
+        <label>شماره تماس<input name="contact_phone" type="tel" required maxlength="30" autocomplete="tel" /></label>
+        <label>شماره واتساپ (اختیاری)<input name="whatsapp" type="tel" maxlength="30" /></label>
+        <button class="button" type="submit">ثبت درخواست آگهی</button>
+        <p id="result" role="status" aria-live="polite"></p>
+      </form>
+    </div></section>
+  </main>
+  <Footer />
+  <script>
+    const form = document.querySelector("#ad-form");
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      const output = document.querySelector("#result");
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (button) button.disabled = true;
+      if (output) output.textContent = "در حال ثبت درخواست…";
+      try {
+        const response = await fetch("/api/ads", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          if (output) output.textContent = result.error || "ثبت آگهی انجام نشد. اطلاعات را بررسی کنید.";
+          if (button) button.disabled = false;
+          return;
+        }
+        if (!result.id) {
+          if (output) output.textContent = "درخواست ثبت شد اما شناسه پیگیری دریافت نشد. با پشتیبانی تماس بگیرید.";
+          if (button) button.disabled = false;
+          return;
+        }
+        window.location.assign("/payment/instructions/?ad=" + encodeURIComponent(result.id));
+      } catch {
+        if (output) output.textContent = "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.";
+        if (button) button.disabled = false;
+      }
+    });
+  </script>
+</MainLayout>
