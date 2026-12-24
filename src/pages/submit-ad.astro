@@ -63,7 +63,7 @@ const categories = await Astro.locals.runtime.env.DB.prepare("SELECT id,name FRO
           const p=result.payment||{};
           details.replaceChildren();
           const lines=[["صاحب حساب",p.card_holder],["شماره کارت",p.card_number],["شماره شبا",p.iban]].filter((x)=>x[1]);
-          if(lines.length){const h=document.createElement("h3");h.textContent="اطلاعات پرداخت";details.append(h);for(const [label,value] of lines){const row=document.createElement("p");row.textContent=label+": "+value;details.append(row);}}
+          if(lines.length){const h=document.createElement("h3");h.textContent="اطلاعات پرداخت";details.appendChild(h);for(const [label,value] of lines){const row=document.createElement("p");row.textContent=label+": "+value;details.appendChild(row);}}
           else details.textContent="اطلاعات پرداخت هنوز تنظیم نشده است؛ پیش از واریز با پشتیبانی جالوکس تماس بگیرید.";
         }
         const track=document.querySelector<HTMLAnchorElement>("#track-link");
