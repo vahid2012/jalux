@@ -1,4 +1,37 @@
 ---
-import {siteConfig} from "../config/site";
+import { siteConfig } from "../config/site";
 ---
-<header class="site-header"><div class="container header-inner"><a class="brand" href="/" aria-label="صفحه اصلی جالوکس"><span class="brand-mark">J</span><span><strong>جالوکس</strong><small>JALUX</small></span></a><nav aria-label="ناوبری اصلی"><a href="/trade/">جالوکس تجارت</a><a href="/web-design/">جالوکس وب</a><a href="/blog/">بلاگ</a><a href="/about-us/">درباره ما</a><a href="/faq/">سوالات متداول</a><a href="/contact-us/">تماس با ما</a></nav><a class="button button-small" href="/submit-ad/">ثبت آگهی تجاری</a></div></header>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="جالوکس، صفحه اصلی">
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <span class="brand-name"><strong>جالوکس</strong><small>JALUX · TRADE & DIGITAL</small></span>
+    </a>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <a class="nav-home" href="/">خانه</a>
+      <div class="nav-group">
+        <a href="/trade/" aria-haspopup="true">جالوکس تجارت <span aria-hidden="true">⌄</span></a>
+        <div class="nav-menu">
+          <a href="/trade/">بازار تجاری و آگهی‌ها</a>
+          <a href="/trade/categories/">دسته‌بندی فعالیت‌ها</a>
+          <a href="/submit-ad/">ثبت معرفی کسب‌وکار</a>
+          <a href="/advertising-prices/">تعرفه و شرایط آگهی</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <a href="/web-design/" aria-haspopup="true">جالوکس وب <span aria-hidden="true">⌄</span></a>
+        <div class="nav-menu">
+          <a href="/web-design/">طراحی و توسعه وب‌سایت</a>
+          <a href="/web-design/pricing/">تعرفه خدمات وب</a>
+        </div>
+      </div>
+      <a href="/blog/">دانشنامه</a>
+      <a href="/about-us/">درباره جالوکس</a>
+      <a href="/contact-us/">تماس</a>
+    </nav>
+    <div class="header-actions">
+      <a class="login-link" href="/login/">ورود</a>
+      <a class="button button-small" href="/submit-ad/">ثبت آگهی <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
