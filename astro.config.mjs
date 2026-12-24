@@ -1,6 +1,8 @@
 import { defineConfig } from "astro/config";
+import cloudflare from "@astrojs/cloudflare";
 
 export default defineConfig({
-  output: "static",
+  output: "server",
+  adapter: cloudflare(),
   site: "https://jalux.ir",
 });
