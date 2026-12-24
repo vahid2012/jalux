@@ -1,6 +1,13 @@
 ---
-import MainLayout from "../../../layouts/MainLayout.astro";import Header from "../../../components/Header.astro";import Footer from "../../../components/Footer.astro";
-const categories=await Astro.locals.runtime.env.DB.prepare("SELECT name,slug,description FROM categories WHERE is_active=1 ORDER BY sort_order,name").all();
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
 import JaluxIllustration from "../../../components/JaluxIllustration.astro";
+const categories = await Astro.locals.runtime.env.DB.prepare("SELECT c.id,c.name,c.slug,c.description,COUNT(a.id) AS ad_count FROM categories c LEFT JOIN ads a ON a.category_id=c.id AND a.approval_status='approved' AND a.payment_status='approved' AND julianday(a.expires_at)>julianday('now') WHERE c.is_active=1 GROUP BY c.id ORDER BY c.sort_order,c.name").all();
 ---
-<MainLayout title="دسته‌بندی‌های تجاری | جالوکس"><Header/><main><section class="page-hero"><div class="container"><span class="eyebrow">TRADE CATEGORIES</span><h1>دسته‌بندی‌های تجاری</h1><p class="muted">حوزه فعالیت موردنظر را انتخاب کنید.</p></div></section><div class="container"><JaluxIllustration tone="trade" title="دسته‌بندی‌های تجاری" subtitle="یافتن کسب‌وکارهای مرتبط" /></div><section class="section"><div class="container"><div class="cards">{categories.results.map((c:any)=><article class="card"><h2>{c.name}</h2><p>{c.description}</p><a class="text-link" href={`/trade/category/${c.slug}/`}>مشاهده آگهی‌ها ←</a></article>)}</div></div></section></main><Footer/></MainLayout>
+<MainLayout title="دسته‌بندی‌های تجاری | جالوکس تجارت" description="دسته‌بندی تولیدکنندگان، محصولات، تأمین‌کنندگان، صادرکنندگان و خدمات تجاری در جالوکس؛ حوزه فعالیت موردنظر را انتخاب و آگهی‌های تأییدشده را بررسی کنید.">
+<Header/><main>
+<section class="page-hero"><div class="container"><span class="eyebrow">JALUX TRADE</span><h1>دسته‌بندی‌های تجاری</h1><p class="muted">برای یافتن کسب‌وکارهای مرتبط، حوزه فعالیت موردنظر را انتخاب کنید. تعداد آگهی‌ها فقط موارد تأییدشده و دارای اعتبار را نشان می‌دهد.</p><a class="button" href="/trade/">بازگشت به جالوکس تجارت</a></div></section>
+<div class="container"><JaluxIllustration tone="trade" title="دسته‌بندی‌های تجاری" subtitle="یافتن کسب‌وکارهای مرتبط در یک مسیر روشن" /></div>
+<section class="section"><div class="container"><div class="cards">{categories.results.map((c:any)=><article class="card"><h2>{c.name}</h2><p>{c.description}</p><p class="muted">{Number(c.ad_count).toLocaleString("fa-IR")} آگهی فعال</p><a class="text-link" href={`/trade/category/${c.slug}/`}>مشاهده آگهی‌های {c.name} ←</a></article>)}</div><div class="cta" style="margin-top:28px"><div><h2>دسته‌بندی مناسب کسب‌وکار شما وجود ندارد؟</h2><p class="muted">در درخواست ثبت آگهی، نزدیک‌ترین حوزه را انتخاب کنید و توضیحات دقیق فعالیت خود را بنویسید.</p></div><a class="button" href="/submit-ad/">ثبت آگهی</a></div></div></section>
+</main><Footer/></MainLayout>
