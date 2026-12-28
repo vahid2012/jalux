@@ -70,17 +70,17 @@ if (!Astro.locals.user || Astro.locals.user.role !== "admin") return new Respons
           article.className = "card";
           const heading = document.createElement("h3");
           heading.textContent = (index + 1) + ". " + q.question;
-          article.append(heading);
+          article.appendChild(heading);
           q.options.forEach((option, i) => {
             const p = document.createElement("p");
             p.textContent = String.fromCharCode(1575 + i) + ") " + option + (i === q.answer ? "  ✓ پاسخ پیشنهادی" : "");
-            article.append(p);
+            article.appendChild(p);
           });
           const explanation = document.createElement("p");
           explanation.className = "muted";
           explanation.textContent = "توضیح: " + q.explanation;
-          article.append(explanation);
-          list.append(article);
+          article.appendChild(explanation);
+          list.appendChild(article);
         });
         output.hidden = false;
         status.textContent = data.notice || "پیش‌نویس آماده شد.";
