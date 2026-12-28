@@ -64,6 +64,36 @@ const questions = [
         const dataNode = document.getElementById("quiz-data");
         if (!form || !dataNode) return;
         const questions = JSON.parse(dataNode.textContent || "[]");
+        const shuffle = items => {
+          const result = [...items];
+          for (let i = result.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [result[i], result[j]] = [result[j], result[i]];
+          }
+          return result;
+        };
+        const questionCards = [...form.querySelectorAll(".question-card")];
+        const randomizedQuestions = shuffle(questions.map((question, originalIndex) => ({ question, originalIndex })));
+        const submitRow = form.querySelector(".submit-row");
+        randomizedQuestions.forEach(({ question, originalIndex }, index) => {
+          const card = questionCards[originalIndex];
+          const optionOrder = shuffle(question.options.map((_, optionIndex) => optionIndex));
+          question.options = optionOrder.map(optionIndex => question.options[optionIndex]);
+          question.a = optionOrder.indexOf(question.a);
+          card.id = `question-${index + 1}`;
+          card.querySelector(".q-number").textContent = String(index + 1).padStart(2, "0");
+          const optionLabels = [...card.querySelectorAll(".option")];
+          optionOrder.forEach((oldOptionIndex, newOptionIndex) => {
+            const label = optionLabels[oldOptionIndex];
+            const input = label.querySelector("input");
+            input.name = `q${index}`;
+            input.value = String(newOptionIndex);
+            label.querySelector(".option-letter").textContent = ["الف", "ب", "ج", "د"][newOptionIndex];
+            card.querySelector(".options").appendChild(label);
+          });
+          form.insertBefore(card, submitRow);
+          questions[index] = question;
+        });
         const count = document.getElementById("answered-count");
         const fill = document.getElementById("progress-fill");
         const message = document.getElementById("form-message");
