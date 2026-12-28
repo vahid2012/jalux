@@ -1,0 +1,100 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+if (!Astro.locals.user || Astro.locals.user.role !== "admin") return new Response("دسترسی غیرمجاز", { status: 403 });
+---
+<MainLayout title="تولید سؤال با هوش مصنوعی | جالوکس">
+  <Header />
+  <main class="section">
+    <div class="container" style="max-width:820px">
+      <a href="/admin" class="muted">← بازگشت به مدیریت</a>
+      <h1 style="margin-top:20px">تولید پیش‌نویس سؤال با هوش مصنوعی</h1>
+      <p class="muted">این ابزار از سهمیه رایگان روزانه Cloudflare Workers AI استفاده می‌کند. اطلاعات داوطلبان به مدل ارسال نمی‌شود.</p>
+      <form id="ai-question-form" class="card" style="display:grid;gap:16px">
+        <label>آزمون
+          <select name="subject" required class="form-control">
+            <option value="customs">کارگزار گمرکی</option>
+            <option value="biology">زیست‌شناسی پایه دوازدهم</option>
+            <option value="chemistry">شیمی پایه دوازدهم</option>
+          </select>
+        </label>
+        <label>مبحث موردنظر
+          <input name="topic" required minlength="3" maxlength="180" placeholder="مثلاً ساختار و عملکرد غشا" class="form-control" />
+        </label>
+        <label>تعداد سؤال (۱ تا ۵)
+          <select name="count" class="form-control">
+            <option value="3">۳ سؤال</option><option value="5" selected>۵ سؤال</option><option value="1">۱ سؤال</option>
+          </select>
+        </label>
+        <button class="button" type="submit" id="generate-button">تولید سؤال</button>
+        <p id="ai-status" role="status" aria-live="polite"></p>
+      </form>
+      <section id="ai-output" hidden style="margin-top:24px">
+        <h2>سؤال‌های پیشنهادی</h2>
+        <div id="ai-questions" class="cards"></div>
+        <button type="button" class="button button-secondary" id="copy-questions" style="margin-top:16px">کپی خروجی JSON</button>
+        <p class="muted" style="margin-top:12px">پیش از افزودن به آزمون، صحت علمی سؤال و کلید پاسخ را بررسی کنید. خروجی فعلاً به‌صورت پیش‌نویس است و خودکار وارد آزمون عمومی نمی‌شود.</p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#ai-question-form");
+    const button = document.querySelector<HTMLButtonElement>("#generate-button");
+    const status = document.querySelector<HTMLElement>("#ai-status");
+    const output = document.querySelector<HTMLElement>("#ai-output");
+    const list = document.querySelector<HTMLElement>("#ai-questions");
+    const copy = document.querySelector<HTMLButtonElement>("#copy-questions");
+    let latest: unknown = null;
+    form?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form || !button || !status || !list || !output) return;
+      button.disabled = true;
+      button.textContent = "در حال تولید…";
+      status.textContent = "در حال ساخت سؤال‌ها؛ لطفاً چند لحظه صبر کنید.";
+      output.hidden = true;
+      try {
+        const values = new FormData(form);
+        const response = await fetch("/api/ai/generate-questions", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ subject: values.get("subject"), topic: values.get("topic"), count: Number(values.get("count")) }),
+        });
+        const data = await response.json() as { error?: string; questions?: Array<{question:string;options:string[];answer:number;explanation:string}>; notice?:string };
+        if (!response.ok || !data.questions) throw new Error(data.error || "تولید سؤال ناموفق بود.");
+        latest = data.questions;
+        list.innerHTML = "";
+        data.questions.forEach((q, index) => {
+          const article = document.createElement("article");
+          article.className = "card";
+          const heading = document.createElement("h3");
+          heading.textContent = (index + 1) + ". " + q.question;
+          article.append(heading);
+          q.options.forEach((option, i) => {
+            const p = document.createElement("p");
+            p.textContent = String.fromCharCode(1575 + i) + ") " + option + (i === q.answer ? "  ✓ پاسخ پیشنهادی" : "");
+            article.append(p);
+          });
+          const explanation = document.createElement("p");
+          explanation.className = "muted";
+          explanation.textContent = "توضیح: " + q.explanation;
+          article.append(explanation);
+          list.append(article);
+        });
+        output.hidden = false;
+        status.textContent = data.notice || "پیش‌نویس آماده شد.";
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : "خطای نامشخص";
+      } finally {
+        button.disabled = false;
+        button.textContent = "تولید سؤال";
+      }
+    });
+    copy?.addEventListener("click", async () => {
+      if (!latest) return;
+      await navigator.clipboard.writeText(JSON.stringify(latest, null, 2));
+      if (status) status.textContent = "خروجی JSON کپی شد.";
+    });
+  </script>
+</MainLayout>
