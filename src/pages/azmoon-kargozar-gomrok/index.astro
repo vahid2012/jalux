@@ -1,0 +1,103 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+const questions = [
+ {id:1,topic:"قانون امور گمرکی · ماده ۱۲۸",q:"مطابق ماده ۱۲۸ قانون امور گمرکی، کارگزار گمرکی چه شخصی است؟",options:["شخصی که تشریفات گمرکی کالای متعلق به دیگران را به وکالت از طرف آنان انجام می‌دهد","کارمند رسمی گمرک که فقط کالاهای دولتی را ترخیص می‌کند","صاحب کالایی که شخصاً اظهارنامه واردات تنظیم می‌کند","شرکت حمل‌ونقلی که کالا را از مرز عبور می‌دهد"],a:0,why:"ماده ۱۲۸، کارگزار گمرکی را شخصی می‌داند که تشریفات گمرکی کالای متعلق به اشخاص دیگر را به وکالت از طرف آنان انجام دهد."},
+ {id:2,topic:"قانون امور گمرکی · ماده ۱۲۸",q:"حدود اختیارات کارگزار گمرکی باید چگونه تعیین شود؟",options:["به‌صورت شفاهی هنگام تحویل کالا","به تفکیک در وکالت‌نامه رسمی مطابق فرم نمونه گمرک ایران","صرفاً در فاکتور فروش کالا","در قرارداد حمل‌ونقل بین‌المللی"],a:1,why:"طبق ماده ۱۲۸، حدود اختیارات وکیل باید به تفکیک در وکالت‌نامه رسمی تنظیم‌شده در فرم نمونه ارائه‌شده توسط گمرک ایران مشخص شود."},
+ {id:3,topic:"قانون امور گمرکی · ماده ۱۲۸",q:"پروانه مخصوص کارگزار گمرکی از نظر قلمرو ترخیص چه اعتباری دارد؟",options:["فقط در گمرک محل صدور معتبر است","فقط در گمرکات استان محل فعالیت معتبر است","برای ترخیص کالا از کلیه گمرک‌های کشور معتبر است","فقط برای یک اظهارنامه اعتبار دارد"],a:2,why:"ماده ۱۲۸ تصریح می‌کند پروانه مخصوص کارگزار گمرکی برای ترخیص کالا از کلیه گمرک‌های کشور معتبر است."},
+ {id:4,topic:"آیین‌نامه اجرایی · ماده ۱۹۰",q:"انجام تشریفات گمرکی به وکالت از طرف صاحبان کالا اصولاً مستلزم چیست؟",options:["داشتن کارت بازرگانی به‌تنهایی","داشتن پروانه کارگزاری گمرکی","داشتن مجوز شرکت حمل‌ونقل","داشتن معرفی‌نامه از اتاق بازرگانی"],a:1,why:"ماده ۱۹۰ آیین‌نامه اجرایی، انجام تشریفات گمرکی به وکالت از صاحبان کالا را مستلزم داشتن پروانه کارگزاری گمرکی می‌داند و برای برخی موارد استثنا مقرر می‌کند."},
+ {id:5,topic:"آیین‌نامه اجرایی · ماده ۱۹۰",q:"کدام مورد از استثناهای تصریح‌شده در ماده ۱۹۰ برای معرفی کارمند بدون پروانه کارگزاری است؟",options:["هر شخص حقیقی برای کالای شخصی خود","شرکت خصوصی برای ترخیص کالای هر مشتری","سازمان دولتی یا سفارتخانه برای امور گمرکی کالاهای متعلق به خود، با معرفی کارمند تمام‌وقت و تصریح حدود اختیار","شرکت حمل‌ونقل برای کالای所有 مشتریان"],a:2,why:"ماده ۱۹۰ به سازمان‌های دولتی و سفارتخانه‌ها اجازه می‌دهد کارمندان تمام‌وقت خود را برای امور گمرکی کالاهای متعلق به خود، با تصریح حدود اختیارات به گمرک معرفی کنند."},
+ {id:6,topic:"آیین‌نامه اجرایی · ماده ۱۹۰",q:"اشخاص حقوقیِ صاحب کالا طبق ماده ۱۹۰ چگونه می‌توانند کارمند خود را برای ترخیص کالای خود معرفی کنند؟",options:["با معرفی هر کارمند پاره‌وقت بدون مدرک","با معرفی کارمند تمام‌وقت دارای وکالت‌نامه رسمی","با معرفی شفاهی مدیرعامل","با ارائه بارنامه به نام کارمند"],a:1,why:"در متن ماده ۱۹۰ آمده است صاحبان کالا (اشخاص حقوقی) می‌توانند کارمندان تمام‌وقت خود را که دارای وکالت‌نامه رسمی هستند برای ترخیص کالای خود به گمرک معرفی کنند."},
+ {id:7,topic:"آیین‌نامه اجرایی · ماده ۱۹۱",q:"بر اساس بند «الف» ماده ۱۹۱، یکی از شرایط متقاضی پروانه کارگزار گمرکی چیست؟",options:["تابعیت ایرانی","داشتن حداقل پنج سال سابقه تجارت","عضویت در اتاق بازرگانی","داشتن شرکت حمل‌ونقل ثبت‌شده"],a:0,why:"بند «الف» ماده ۱۹۱ آیین‌نامه اجرایی قانون امور گمرکی، تابعیت ایران را از شرایط متقاضیان پروانه کارگزار گمرکی ذکر می‌کند."},
+ {id:8,topic:"آیین‌نامه اجرایی · ماده ۱۹۱",q:"حداقل مدرک تحصیلی مقرر در بند «پ» ماده ۱۹۱ کدام است؟",options:["دیپلم برای همه رشته‌ها","کاردانی در امور گمرکی یا کارشناسی در سایر رشته‌ها","کارشناسی ارشد در رشته حقوق","دکتری در رشته مدیریت بازرگانی"],a:1,why:"بند «پ» ماده ۱۹۱، حداقل مدرک کاردانی در رشته‌های امور گمرکی یا حداقل کارشناسی در سایر رشته‌ها را مقرر کرده است."},
+ {id:9,topic:"آیین‌نامه اجرایی · ماده ۱۹۱",q:"کدام وضعیت نظام وظیفه در بند «ت» ماده ۱۹۱ پذیرفته شده است؟",options:["داشتن کارت پایان خدمت یا معافیت دائم","داشتن معافیت تحصیلی موقت","ارائه گواهی اشتغال به تحصیل","ارائه تعهد برای انجام خدمت در آینده"],a:0,why:"بند «ت» ماده ۱۹۱، دارا بودن گواهی پایان خدمت یا معافیت دائم از خدمت نظام وظیفه را شرط می‌داند."},
+ {id:10,topic:"آیین‌نامه اجرایی · ماده ۱۹۱",q:"طبق بند «ث» ماده ۱۹۱، کدام وضعیت شغلی برای متقاضی پروانه کارگزاری مقرر شده است؟",options:["باید کارمند دولت باشد","نباید کارمند دولت باشد","باید بازنشسته دولت باشد","فقط کارمند رسمی گمرک می‌تواند متقاضی شود"],a:1,why:"بند «ث» ماده ۱۹۱ آیین‌نامه اجرایی، کارمند دولت نبودن را از شرایط متقاضی پروانه کارگزار گمرکی می‌شمارد."}
+];
+---
+<MainLayout title="آزمون کارگزار گمرکی | ۱۰ سؤال چهارگزینه‌ای با پاسخ تشریحی" description="نمونه سؤالات آزمون کارگزار گمرکی از قانون امور گمرکی و آیین‌نامه اجرایی؛ آزمون آنلاین رایگان با تصحیح خودکار و پاسخ تشریحی.">
+  <Fragment slot="head">
+    <meta name="keywords" content="آزمون کارگزار گمرکی، نمونه سوال کارگزاری گمرک، سوالات آزمون کارگزار گمرکی، ماده ۱۲۸ قانون امور گمرکی، ماده ۱۹۱ آیین نامه گمرکی" />
+    <meta property="og:type" content="article" /><meta property="og:title" content="آزمون کارگزار گمرکی | جالوکس" /><meta property="og:description" content="۱۰ سؤال تمرینی چهارگزینه‌ای با تصحیح خودکار و توضیح پاسخ‌ها." />
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Quiz","name":"آزمون تمرینی کارگزار گمرکی","description":"آزمون چهارگزینه‌ای تمرینی بر پایه مواد ۱۲۸ قانون امور گمرکی و ۱۹۰ و ۱۹۱ آیین‌نامه اجرایی","inLanguage":"fa-IR","educationalLevel":"آمادگی آزمون تخصصی"})} />
+  </Fragment>
+  <Header />
+  <main>
+    <section class="page-hero"><div class="container"><a class="breadcrumb" href="/">خانه</a><span class="crumb-sep">/</span><span>آزمون کارگزار گمرکی</span><div class="eyebrow">مجموعه تمرینی شماره ۱</div><h1>آزمون کارگزار گمرکی</h1><p>۱۰ سؤال چهارگزینه‌ای از مباحث قانون امور گمرکی و آیین‌نامه اجرایی. پاسخ‌ها را انتخاب کن و در پایان نتیجه و توضیح هر سؤال را ببین.</p><div class="exam-facts"><span>۱۰ سؤال</span><span>چهارگزینه‌ای</span><span>بدون محدودیت زمانی</span><span>تصحیح فوری</span></div></div></section>
+    <section class="quiz-section"><div class="container quiz-layout">
+      <aside class="quiz-aside"><div class="aside-card"><span class="eyebrow">راهنمای آزمون</span><h2>قبل از شروع</h2><ul><li>برای هر سؤال یک گزینه انتخاب کن.</li><li>پاسخ همه سؤال‌ها برای ثبت نهایی لازم است.</li><li>بعد از ثبت، نمره و پاسخ تشریحی نمایش داده می‌شود.</li></ul><div class="progress-label"><span>پاسخ داده‌شده</span><b id="answered-count">۰ از ۱۰</b></div><div class="progress-track"><div id="progress-fill"></div></div></div><div class="aside-note">این آزمون آموزشی و تمرینی است؛ جایگزین دفترچه رسمی یا اطلاعیه‌های سازمان سنجش و گمرک ایران نیست.</div></aside>
+      <div class="quiz-main">
+        <form id="quiz-form">
+          <div class="quiz-top"><div><span class="eyebrow">CUSTOMS BROKER PRACTICE</span><h2>به پرسش‌ها پاسخ بده</h2></div><span class="question-total">۱۰ پرسش</span></div>
+          {questions.map((q,i)=><fieldset class="question-card" id={`question-${i+1}`}>
+            <legend><span class="q-number">{String(i+1).padStart(2,"0")}</span><span class="q-topic">{q.topic}</span></legend>
+            <h3>{q.q}</h3>
+            <div class="options">{q.options.map((option,j)=><label class="option"><input type="radio" name={`q${i}`} value={j} /><span class="option-letter">{["الف","ب","ج","د"][j]}</span><span class="option-text">{option}</span></label>)}</div>
+          </fieldset>)}
+          <div class="submit-row"><p id="form-message" role="status">هنوز پاسخی ثبت نشده است.</p><button class="btn btn-primary" type="submit">ثبت پاسخ‌ها و مشاهده نتیجه <span>←</span></button></div>
+        </form>
+        <section id="result-panel" class="result-panel" hidden aria-live="polite">
+          <div class="result-head"><span class="eyebrow">نتیجه آزمون شما</span><h2 id="score-title">نتیجه آماده است</h2><p id="score-subtitle"></p><div class="score-circle"><strong id="score-percent">۰٪</strong><small>درصد پاسخ صحیح</small></div></div>
+          <div class="review-head"><h3>بررسی پاسخ‌ها</h3><button type="button" class="btn btn-outline" id="retry-button">تلاش دوباره</button></div>
+          <div id="review-list"></div>
+        </section>
+      </div>
+    </div></section>
+    <section class="sources-section"><div class="container"><h2>منابع و مستندات این مجموعه</h2><p>سؤالات نمونه بر پایه مواد قانونی زیر تنظیم شده‌اند. برای آمادگی نهایی، آخرین اصلاحات و اطلاعیه رسمی آزمون را بررسی کنید.</p><ul><li><a href="https://www.iria.org.ir/wp-content/uploads/2024/05/قانون-امور-گمرکی-2.pdf" target="_blank" rel="noopener noreferrer">متن قانون امور گمرکی – وب‌سایت انجمن/مرجع تخصصی مرتبط با گمرک (ماده ۱۲۸)</a></li><li><a href="https://law-ir.ir/law/cat/1874/" target="_blank" rel="noopener noreferrer">آیین‌نامه اجرایی قانون امور گمرکی – مجموعه قوانین (مواد ۱۹۰ و ۱۹۱)</a></li><li><a href="https://www.ekhtebar.ir/منابع-آزمون-کارگزاری-گمرک-۱۴۰۳/" target="_blank" rel="noopener noreferrer">اطلاعیه منابع آزمون کارگزاری گمرک ۱۴۰۳ – پایگاه خبری اختبار</a></li></ul><p class="source-warning">توجه: شرایط ثبت‌نام و منابع هر دوره ممکن است با اطلاعیه جدید تغییر کند. متن اطلاعیه همان دوره ملاک نهایی است.</p></div></section>
+    <section class="faq-section"><div class="container"><h2>پرسش‌های متداول آزمون کارگزار گمرکی</h2><details><summary>آیا این سؤالات، سؤالات رسمی آزمون هستند؟</summary><p>خیر. این‌ها سؤالات تمرینی تألیفی بر اساس مواد قانونی ذکرشده هستند و به‌عنوان سؤالات رسمی یا عین دفترچه آزمون معرفی نمی‌شوند.</p></details><details><summary>نمره آزمون چگونه محاسبه می‌شود؟</summary><p>هر پاسخ صحیح یک امتیاز دارد. نمره از تقسیم تعداد پاسخ‌های صحیح بر ۱۰ و ضرب در ۱۰۰ محاسبه می‌شود. در این نسخه نمره منفی در نظر گرفته نشده است.</p></details><details><summary>آیا پاسخ‌ها ذخیره می‌شوند؟</summary><p>در این نسخه آزمایشی، پاسخ‌ها فقط در مرورگر برای محاسبه نتیجه استفاده می‌شوند و در حساب کاربری یا پایگاه داده ذخیره نمی‌شوند.</p></details></div></section>
+    <script type="application/json" id="quiz-data" set:html={JSON.stringify(questions)}></script>
+    <script is:inline>
+      (() => {
+        const form = document.getElementById("quiz-form");
+        const dataNode = document.getElementById("quiz-data");
+        if (!form || !dataNode) return;
+        const questions = JSON.parse(dataNode.textContent || "[]");
+        const count = document.getElementById("answered-count");
+        const fill = document.getElementById("progress-fill");
+        const message = document.getElementById("form-message");
+        const result = document.getElementById("result-panel");
+        const persian = n => new Intl.NumberFormat("fa-IR").format(n);
+        form.addEventListener("change", () => {
+          const answered = questions.filter((_,i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
+          count.textContent = `${persian(answered)} از ${persian(questions.length)}`;
+          fill.style.width = `${answered / questions.length * 100}%`;
+          message.textContent = answered === questions.length ? "همه پاسخ‌ها ثبت شده‌اند؛ می‌توانی نتیجه را ببینی." : `${persian(questions.length - answered)} سؤال باقی مانده است.`;
+        });
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const answers = questions.map((_,i) => form.querySelector(`input[name="q${i}"]:checked`));
+          const missing = answers.findIndex(a => !a);
+          if (missing !== -1) {
+            message.textContent = `لطفاً به سؤال ${persian(missing+1)} هم پاسخ بده.`;
+            document.getElementById(`question-${missing+1}`).scrollIntoView({behavior:"smooth",block:"center"});
+            return;
+          }
+          const correct = answers.reduce((sum,a,i) => sum + (Number(a.value) === questions[i].a ? 1 : 0),0);
+          const percent = Math.round(correct / questions.length * 100);
+          document.getElementById("score-title").textContent = correct >= 8 ? "آفرین! عملکرد خیلی خوبی داشتی." : correct >= 5 ? "خوب پیش رفتی؛ هنوز جای پیشرفت هست." : "این فرصت خوبی برای مرور مباحث است.";
+          document.getElementById("score-subtitle").textContent = `از ${persian(questions.length)} سؤال، ${persian(correct)} پاسخ صحیح و ${persian(questions.length-correct)} پاسخ نادرست داشتی.`;
+          document.getElementById("score-percent").textContent = `${persian(percent)}٪`;
+          document.getElementById("review-list").innerHTML = questions.map((q,i) => {
+            const chosen = Number(answers[i].value), ok = chosen === q.a;
+            return `<article class="review-item ${ok ? "review-correct" : "review-wrong"}"><div class="review-title"><b>سؤال ${persian(i+1)}</b><span>${ok ? "پاسخ صحیح" : "پاسخ نادرست"}</span></div><p>${q.q}</p><div class="review-answer">پاسخ شما: ${q.options[chosen]}</div><div class="review-answer correct-answer">پاسخ صحیح: ${q.options[q.a]}</div><div class="review-explanation"><b>توضیح:</b> ${q.why}</div></article>`;
+          }).join("");
+          result.hidden = false;
+          result.scrollIntoView({behavior:"smooth",block:"start"});
+          form.querySelectorAll("input").forEach(input => input.disabled = true);
+          form.querySelector('button[type="submit"]').disabled = true;
+        });
+        document.getElementById("retry-button").addEventListener("click", () => {
+          form.reset();
+          form.querySelectorAll("input").forEach(input => input.disabled = false);
+          form.querySelector('button[type="submit"]').disabled = false;
+          result.hidden = true;
+          count.textContent = `۰ از ${persian(questions.length)}`;
+          fill.style.width = "0%";
+          message.textContent = "آزمون را دوباره شروع کن.";
+          form.scrollIntoView({behavior:"smooth",block:"start"});
+        });
+      })();
+    </script>
+  </main>
+  <Footer />
+</MainLayout>
