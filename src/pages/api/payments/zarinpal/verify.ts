@@ -1,3 +1,5 @@
+import type { APIContext } from "astro";
+
 export const prerender = false;
 
 const EXAM_PATHS: Record<string, string> = {
@@ -6,7 +8,7 @@ const EXAM_PATHS: Record<string, string> = {
   "azmoon-shimi-12": "/azmoon-shimi-12/"
 };
 
-export async function GET({ request, locals, cookies }: { request: Request; locals: App.Locals; cookies: AstroCookies }) {
+export async function GET({ request, locals, cookies }: APIContext) {
   const env = locals.runtime?.env;
   const url = new URL(request.url);
   const authority = url.searchParams.get("Authority") || "";
@@ -58,6 +60,8 @@ export async function GET({ request, locals, cookies }: { request: Request; loca
     await env.DB.prepare(
       "UPDATE exam_payments SET status = 'paid', access_token = ?, ref_id = ?, paid_at = ? WHERE id = ? AND status = 'pending'"
     ).bind(accessToken, String(verification.data?.ref_id ?? ""), new Date().toISOString(), order.id).run();
+    const confirmed = await env.DB.prepare("SELECT access_token FROM exam_payments WHERE id = ? AND status = 'paid' LIMIT 1").bind(order.id).first<{access_token:string}>();
+    accessToken = confirmed?.access_token || null;
   }
 
   if (!accessToken) {
