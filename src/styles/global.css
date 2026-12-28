@@ -256,3 +256,20 @@ html{font-size:19px}
 .sources-section .source-group-content li{margin:12px 0;line-height:2}
 .sources-section .source-group-content li p{margin:4px 0 0;color:#b1bfd1;font-size:.92rem}
 @media print{.sources-section .source-group{break-inside:avoid}}
+
+/* JALUX brand identity */
+.jalux-identity{position:relative;overflow:hidden;padding:62px 0;background:linear-gradient(125deg,#172b43,#203c53 58%,#253b52);border-block:1px solid #3a526a}
+.jalux-identity:before{content:"JALUX";position:absolute;left:-18px;bottom:-62px;font-size:clamp(100px,18vw,220px);font-weight:800;letter-spacing:8px;color:#ffffff08;direction:ltr;pointer-events:none}
+.jalux-identity-inner{position:relative;z-index:1}
+.jalux-identity-intro{text-align:center;max-width:760px;margin:0 auto 30px}
+.jalux-identity-kicker{display:inline-block;color:#e8c477;font-size:.82rem;font-weight:800}
+.jalux-identity-intro h2{margin:8px 0;color:#f1f5fb;font-size:clamp(1.45rem,3vw,2rem);line-height:1.8}
+.jalux-identity-intro p{margin:0;color:#c3d0df;font-size:1rem}
+.jalux-letter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.jalux-letter-grid article{display:flex;align-items:center;flex-direction:column;gap:3px;padding:17px 9px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0b;text-align:center}
+.jalux-letter-grid b{font-size:2rem;line-height:1.4;color:#e8c477;direction:ltr}
+.jalux-letter-grid strong{font-size:.92rem;color:#f3f6fb;direction:ltr}
+.jalux-letter-grid span{font-size:.82rem;color:#bdcada}
+.jalux-identity-note{margin:20px 0 0;text-align:center;color:#e8c477;font-size:.78rem;direction:ltr;letter-spacing:.3px}
+.footer-brand small{letter-spacing:.5px}
+@media(max-width:600px){.jalux-identity{padding:45px 0}.jalux-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jalux-letter-grid article:last-child{grid-column:1/-1}.jalux-identity-note{font-size:.68rem;line-height:1.8}}
