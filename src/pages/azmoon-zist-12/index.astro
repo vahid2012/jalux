@@ -160,6 +160,28 @@ const questions = [
         });
         document.getElementById("retry-button").addEventListener("click", () => {
           form.reset();
+          const currentCards = [...form.querySelectorAll(".question-card")];
+          const nextOrder = shuffle(questions.map((question, index) => ({ question, index })));
+          const submitRow = form.querySelector(".submit-row");
+          nextOrder.forEach(({ question, index }, newIndex) => {
+            const card = currentCards[index];
+            const optionOrder = shuffle(question.options.map((_, optionIndex) => optionIndex));
+            question.options = optionOrder.map(optionIndex => question.options[optionIndex]);
+            question.a = optionOrder.indexOf(question.a);
+            card.id = `question-${newIndex + 1}`;
+            card.querySelector(".q-number").textContent = String(newIndex + 1).padStart(2, "0");
+            const labels = [...card.querySelectorAll(".option")];
+            optionOrder.forEach((oldOptionIndex, optionIndex) => {
+              const label = labels[oldOptionIndex];
+              const input = label.querySelector("input");
+              input.name = `q${newIndex}`;
+              input.value = String(optionIndex);
+              label.querySelector(".option-letter").textContent = ["الف", "ب", "ج", "د"][optionIndex];
+              card.querySelector(".options").appendChild(label);
+            });
+            form.insertBefore(card, submitRow);
+            questions[newIndex] = question;
+          });
           form.querySelectorAll("input").forEach(input => input.disabled = false);
           form.querySelector('button[type="submit"]').disabled = false;
           result.hidden = true;
