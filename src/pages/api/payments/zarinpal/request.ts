@@ -28,7 +28,7 @@ export async function POST({ request, locals }: { request: Request; locals: App.
 
     const id = crypto.randomUUID();
     const now = new Date();
-    const expiresAt = new Date(now.getTime() + 30 * 60 * 1000).toISOString();
+    const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
     await env.DB.prepare(
       "INSERT INTO exam_payments (id, exam_slug, amount_toman, amount_rial, candidate_name, candidate_phone, candidate_age, status, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)"
     ).bind(id, exam, AMOUNT_TOMAN, AMOUNT_RIAL, fullName, phone, age, now.toISOString(), expiresAt).run();
