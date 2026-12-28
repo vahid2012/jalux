@@ -242,3 +242,17 @@ html{font-size:19px}
 .home-guide-note{margin-top:20px;color:#aebdd0;font-size:.9rem}
 @media(max-width:800px){.home-guide-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){html{font-size:17px}.home-guide-grid{grid-template-columns:1fr}.home-search-guide{padding-block:52px}}
+
+
+/* Expandable customs exam resource branches */
+.sources-section .source-groups{display:grid;gap:12px;margin:22px 0}
+.sources-section .source-group{overflow:hidden;border:1px solid #354862;border-radius:14px;background:#1d2c43}
+.sources-section .source-group>summary{position:relative;padding:16px 20px;cursor:pointer;list-style:none;color:#edf3fb;font-weight:700}
+.sources-section .source-group>summary::-webkit-details-marker{display:none}
+.sources-section .source-group>summary::after{content:"＋";float:left;color:#e8c477;font-size:1.15rem}
+.sources-section .source-group[open]>summary::after{content:"−"}
+.sources-section .source-group-content{padding:0 20px 16px;border-top:1px solid #354862}
+.sources-section .source-group-content ul{padding-right:22px;margin:14px 0 0}
+.sources-section .source-group-content li{margin:12px 0;line-height:2}
+.sources-section .source-group-content li p{margin:4px 0 0;color:#b1bfd1;font-size:.92rem}
+@media print{.sources-section .source-group{break-inside:avoid}}
