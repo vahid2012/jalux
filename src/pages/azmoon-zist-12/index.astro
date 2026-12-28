@@ -38,7 +38,8 @@ const questions = [
     <section class="quiz-section"><div class="container quiz-layout">
       <aside class="quiz-aside"><div class="aside-card"><span class="eyebrow">راهنمای آزمون</span><h2>قبل از شروع</h2><ul><li>برای هر سؤال یک گزینه انتخاب کن.</li><li>پاسخ همه سؤال‌ها برای ثبت نهایی لازم است.</li><li>بعد از ثبت، نمره و پاسخ تشریحی نمایش داده می‌شود.</li></ul><div class="timer-box"><span>زمان باقی‌مانده</span><strong id="timer-display">۳۰:۰۰</strong></div><div class="progress-label"><span>پاسخ داده‌شده</span><b id="answered-count">۰ از ۱۰</b></div><div class="progress-track"><div id="progress-fill"></div></div></div><div class="aside-note">این آزمون آموزشی و تمرینی است؛ جایگزین دفترچه رسمی یا اطلاعیه‌های سازمان سنجش و گمرک ایران نیست.</div></aside>
       <div class="quiz-main">
-        <section class="candidate-card" id="candidate-card"><h2>مشخصات متقاضی آزمون</h2><p>لطفاً پیش از شروع آزمون اطلاعات زیر را وارد کنید.</p><form id="candidate-form"><div class="candidate-fields"><label>نام و نام خانوادگی<input name="fullName" autocomplete="name" required maxlength="100" /></label><label>شماره تماس<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9۰-۹+() -]{8,20}" /></label><label>سن متقاضی<input name="age" type="number" min="10" max="100" required /></label></div><button class="btn btn-primary" type="submit">شروع آزمون</button></form></section>\n          <form id="quiz-form" hidden>
+        <section class="candidate-card" id="candidate-card"><h2>مشخصات متقاضی آزمون</h2><p>لطفاً پیش از شروع آزمون اطلاعات زیر را وارد کنید.</p><form id="candidate-form"><div class="candidate-fields"><label>نام و نام خانوادگی<input name="fullName" autocomplete="name" required maxlength="100" /></label><label>شماره تماس<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9۰-۹+() -]{8,20}" /></label><label>سن متقاضی<input name="age" type="number" min="10" max="100" required /></label></div><button class="btn btn-primary" type="submit">شروع آزمون</button></form></section>
+          <form id="quiz-form" hidden>
           <div class="quiz-top"><div><span class="eyebrow">AZMOON-ZIST-12 PRACTICE</span><h2>به پرسش‌ها پاسخ بده</h2></div><span class="question-total">۲۰ پرسش</span></div>
           {questions.map((q,i)=><fieldset class="question-card" id={`question-${i+1}`}>
             <legend><span class="q-number">{String(i+1).padStart(2,"0")}</span><span class="q-topic">{q.topic}</span></legend>
@@ -75,7 +76,17 @@ const questions = [
         renderTimer();
         let timerId;
         const startTimer = () => { clearInterval(timerId); timerId = setInterval(() => { secondsLeft--; renderTimer(); if (secondsLeft <= 0) { clearInterval(timerId); timeExpired = true; form.requestSubmit(); } }, 1000); };
-        let candidate = null;\n        document.getElementById("candidate-form").addEventListener("submit", event => {\n          event.preventDefault();\n          const fd = new FormData(event.currentTarget);\n          candidate = { fullName: String(fd.get("fullName")).trim(), phone: String(fd.get("phone")).trim(), age: String(fd.get("age")).trim() };\n          document.getElementById("candidate-card").hidden = true;\n          form.hidden = false;\n          startTimer();\n          form.scrollIntoView({behavior:"smooth",block:"start"});\n        });\n        document.getElementById("print-result").addEventListener("click", () => window.print());
+        let candidate = null;
+        document.getElementById("candidate-form").addEventListener("submit", event => {
+          event.preventDefault();
+          const fd = new FormData(event.currentTarget);
+          candidate = { fullName: String(fd.get("fullName")).trim(), phone: String(fd.get("phone")).trim(), age: String(fd.get("age")).trim() };
+          document.getElementById("candidate-card").hidden = true;
+          form.hidden = false;
+          startTimer();
+          form.scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        document.getElementById("print-result").addEventListener("click", () => window.print());
         form.addEventListener("change", () => {
           const answered = questions.filter((_,i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
           count.textContent = `${persian(answered)} از ${persian(questions.length)}`;
