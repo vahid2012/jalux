@@ -1,0 +1,113 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+const questions = [
+ {id:11,topic:"زیست‌شناسی · مولکول‌های اطلاعاتی",q:"واحد سازنده اصلی DNA کدام است؟",options:["نوکلئوتید","آمینواسید","گلوکز","اسید چرب"],a:0,why:"DNA از نوکلئوتیدها ساخته شده است؛ هر نوکلئوتید شامل قند، فسفات و باز آلی است."},
+ {id:12,topic:"زیست‌شناسی · مولکول‌های اطلاعاتی",q:"در DNA، آدنین با کدام باز جفت می‌شود؟",options:["گوانین","سیتوزین","تیمین","یوراسیل"],a:2,why:"در DNA آدنین با تیمین و گوانین با سیتوزین جفت می‌شود."},
+ {id:13,topic:"زیست‌شناسی · بیان ژن",q:"فرایند ساخت RNA بر اساس الگوی DNA چه نام دارد؟",options:["ترجمه","رونویسی","همانندسازی","جهش"],a:1,why:"در رونویسی، RNA پلی‌مراز با استفاده از یکی از رشته‌های DNA، RNA می‌سازد."},
+ {id:14,topic:"زیست‌شناسی · بیان ژن",q:"ترجمه در یاخته‌های یوکاریوتی عمدتاً در کجا انجام می‌شود؟",options:["هسته","ریبوزوم","دستگاه گلژی","لیزوزوم"],a:1,why:"ریبوزوم محل خواندن رمزهای mRNA و ساخت زنجیره پلی‌پپتیدی است."},
+ {id:15,topic:"زیست‌شناسی · ژنتیک",q:"اگر دو الل یک ژن در فردی متفاوت باشند، ژن‌نمود او چیست؟",options:["خالص","ناخالص","هموزیگوت","فاقد الل"],a:1,why:"فرد دارای دو الل متفاوت برای یک ژن، ناخالص یا هتروزیگوت است."},
+ {id:16,topic:"زیست‌شناسی · ژنتیک",q:"در تلاقی Aa × Aa، احتمال ژن‌نمود aa چقدر است؟",options:["صفر","یک‌چهارم","نصف","سه‌چهارم"],a:1,why:"ترکیب‌های ممکن AA، Aa، Aa و aa هستند؛ بنابراین احتمال aa برابر یک‌چهارم است."},
+ {id:17,topic:"زیست‌شناسی · تقسیم یاخته",q:"در کدام مرحله میتوز کروماتیدهای خواهری از هم جدا می‌شوند؟",options:["پروفاز","متافاز","آنافاز","تلوفاز"],a:2,why:"در آنافاز، کروماتیدهای خواهری جدا شده و به سوی قطب‌های مخالف حرکت می‌کنند."},
+ {id:18,topic:"زیست‌شناسی · تقسیم یاخته",q:"نتیجه معمول میتوز در یک یاخته پیکری چیست؟",options:["چهار یاخته هاپلوئید متفاوت","دو یاخته دختر با تعداد کروموزوم مشابه یاخته مادر","دو یاخته با نصف کروموزوم","یک یاخته جنسی"],a:1,why:"میتوز معمولاً دو یاخته دختر با تعداد کروموزوم برابر با یاخته مادر ایجاد می‌کند."},
+ {id:19,topic:"زیست‌شناسی · دستگاه عصبی",q:"واحد ساختاری و عملکردی دستگاه عصبی چیست؟",options:["نورون","نفرون","آلوئول","استئوسیت"],a:0,why:"نورون یاخته تخصص‌یافته انتقال پیام عصبی است و واحد اصلی دستگاه عصبی به شمار می‌رود."},
+ {id:20,topic:"زیست‌شناسی · دستگاه عصبی",q:"انتقال پیام در محل اتصال دو نورون غالباً با چه ماده‌ای انجام می‌شود؟",options:["آنزیم گوارشی","ناقل عصبی","هموگلوبین","انسولین"],a:1,why:"در بسیاری از سیناپس‌ها ناقل‌های عصبی از پایانه پیش‌سیناپسی آزاد و بر گیرنده‌ها اثر می‌کنند."},
+ {id:21,topic:"زیست‌شناسی · گردش مواد",q:"کدام رگ خون را از قلب به اندام‌ها می‌برد؟",options:["سیاهرگ","سرخرگ","مویرگ لنفی","مجرای صفرا"],a:1,why:"سرخرگ‌ها خون را از قلب دور می‌کنند؛ سیاهرگ‌ها خون را به قلب بازمی‌گردانند."},
+ {id:22,topic:"زیست‌شناسی · گردش مواد",q:"دریچه‌های قلب چه نقشی دارند؟",options:["افزایش قند خون","جلوگیری از بازگشت خون","ساخت گلبول قرمز","تبادل گاز در شش"],a:1,why:"دریچه‌های قلب با باز و بسته شدن هماهنگ، جریان یک‌طرفه خون را حفظ می‌کنند."},
+ {id:23,topic:"زیست‌شناسی · تنفس",q:"تبادل گازهای تنفسی در شش‌ها عمدتاً در کجا رخ می‌دهد؟",options:["نای","نایژه اصلی","کیسه‌های هوایی","حنجره"],a:2,why:"دیواره نازک کیسه‌های هوایی و مویرگ‌های اطراف آن‌ها محل انتشار اکسیژن و کربن‌دی‌اکسید است."},
+ {id:24,topic:"زیست‌شناسی · ایمنی",q:"کدام یاخته در تولید پادتن نقش مستقیم دارد؟",options:["گلبول قرمز","یاخته پلاسما","پلاکت","یاخته ماهیچه‌ای"],a:1,why:"یاخته‌های پلاسما که از تمایز لنفوسیت B ایجاد می‌شوند، پادتن ترشح می‌کنند."},
+ {id:25,topic:"زیست‌شناسی · ایمنی",q:"ایمنی فعال پس از واکسیناسیون چگونه ایجاد می‌شود؟",options:["دریافت پادتن آماده","فعال شدن دستگاه ایمنی و ایجاد حافظه ایمنی","کاهش تعداد لنفوسیت‌ها","توقف تولید پادتن"],a:1,why:"واکسن آنتی‌ژن را به دستگاه ایمنی معرفی می‌کند تا پاسخ و حافظه ایمنی شکل بگیرد."},
+ {id:26,topic:"زیست‌شناسی · تنظیم اسمزی",q:"واحد ساختاری و عملکردی کلیه چیست؟",options:["نورون","نفرون","پرز","آکسون"],a:1,why:"نفرون واحد پالایش خون و تشکیل ادرار در کلیه است."},
+ {id:27,topic:"زیست‌شناسی · گیاهی",q:"بیشتر جذب آب و یون‌های معدنی در ریشه از طریق کدام بخش انجام می‌شود؟",options:["کلاهک","تار کشنده","آوند چوبی","جوانه انتهایی"],a:1,why:"تارهای کشنده سطح جذب ریشه را افزایش می‌دهند و در جذب آب و مواد معدنی نقش دارند."},
+ {id:28,topic:"زیست‌شناسی · گیاهی",q:"رنگیزه اصلی جذب‌کننده نور در فتوسنتز کدام است؟",options:["هموگلوبین","کلروفیل","ملانین","کراتین"],a:1,why:"کلروفیل رنگیزه اصلی جذب انرژی نور در فتوسنتز است."},
+ {id:29,topic:"زیست‌شناسی · بوم‌شناسی",q:"تولیدکنندگان در زنجیره غذایی معمولاً چه موجوداتی هستند؟",options:["گیاهان فتوسنتزکننده","گوشت‌خواران رأس هرم","تجزیه‌کنندگان صرف","انگل‌ها"],a:0,why:"تولیدکنندگان با استفاده از انرژی نور یا مواد شیمیایی، مواد آلی می‌سازند و پایه بسیاری از زنجیره‌های غذایی‌اند."},
+ {id:30,topic:"زیست‌شناسی · تکامل",q:"انتخاب طبیعی مستقیماً بر کدام ویژگی اثر می‌گذارد؟",options:["موفقیت بقا و تولیدمثل فنوتیپ‌ها","نیازمندی آگاهانه جاندار","تغییر هدفمند DNA در هر فرد","سن تقویمی جمعیت"],a:0,why:"انتخاب طبیعی تفاوت در بقا و تولیدمثل افراد دارای صفات وراثتی را موجب تغییر فراوانی الل‌ها در نسل‌ها می‌کند."}
+];
+---
+<MainLayout title="آزمون زیست‌شناسی پایه دوازدهم | ۲۰ سؤال چهارگزینه‌ای با پاسخ تشریحی" description="نمونه سؤالات آزمون زیست‌شناسی پایه دوازدهم از  و ؛ آزمون آنلاین رایگان با تصحیح خودکار و پاسخ تشریحی.">
+  <Fragment slot="head">
+    <meta name="keywords" content="آزمون زیست‌شناسی پایه دوازدهم، نمونه سوال کارگزاری گمرک، سوالات آزمون زیست‌شناسی پایه دوازدهم، ماده ۱۲۸ ، ماده ۱۹۱ آیین نامه گمرکی" />
+    <meta property="og:type" content="article" /><meta property="og:title" content="آزمون زیست‌شناسی پایه دوازدهم | جالوکس" /><meta property="og:description" content="۲۰ سؤال تمرینی چهارگزینه‌ای با تصحیح خودکار و توضیح پاسخ‌ها." />
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Quiz","name":"آزمون تمرینی ","description":"آزمون چهارگزینه‌ای تمرینی بر پایه مواد ۱۲۸  و ۱۹۰ و ۱۹۱ ","inLanguage":"fa-IR","educationalLevel":"آمادگی آزمون تخصصی"})} />
+  </Fragment>
+  <Header />
+  <main>
+    <section class="page-hero"><div class="container"><a class="breadcrumb" href="/">خانه</a><span class="crumb-sep">/</span><span>آزمون زیست‌شناسی پایه دوازدهم</span><div class="eyebrow">مجموعه تمرینی</div><h1>آزمون زیست‌شناسی پایه دوازدهم</h1><p>۲۰ سؤال چهارگزینه‌ای از مباحث  و . پاسخ‌ها را انتخاب کن و در پایان نتیجه و توضیح هر سؤال را ببین.</p><div class="exam-facts"><span>۲۰ سؤال</span><span>چهارگزینه‌ای</span><span>بدون محدودیت زمانی</span><span>تصحیح فوری</span></div></div></section>
+    <section class="quiz-section"><div class="container quiz-layout">
+      <aside class="quiz-aside"><div class="aside-card"><span class="eyebrow">راهنمای آزمون</span><h2>قبل از شروع</h2><ul><li>برای هر سؤال یک گزینه انتخاب کن.</li><li>پاسخ همه سؤال‌ها برای ثبت نهایی لازم است.</li><li>بعد از ثبت، نمره و پاسخ تشریحی نمایش داده می‌شود.</li></ul><div class="progress-label"><span>پاسخ داده‌شده</span><b id="answered-count">۰ از ۱۰</b></div><div class="progress-track"><div id="progress-fill"></div></div></div><div class="aside-note">این آزمون آموزشی و تمرینی است؛ جایگزین دفترچه رسمی یا اطلاعیه‌های سازمان سنجش و گمرک ایران نیست.</div></aside>
+      <div class="quiz-main">
+        <form id="quiz-form">
+          <div class="quiz-top"><div><span class="eyebrow">AZMOON-ZIST-12 PRACTICE</span><h2>به پرسش‌ها پاسخ بده</h2></div><span class="question-total">۲۰ پرسش</span></div>
+          {questions.map((q,i)=><fieldset class="question-card" id={`question-${i+1}`}>
+            <legend><span class="q-number">{String(i+1).padStart(2,"0")}</span><span class="q-topic">{q.topic}</span></legend>
+            <h3>{q.q}</h3>
+            <div class="options">{q.options.map((option,j)=><label class="option"><input type="radio" name={`q${i}`} value={j} /><span class="option-letter">{["الف","ب","ج","د"][j]}</span><span class="option-text">{option}</span></label>)}</div>
+          </fieldset>)}
+          <div class="submit-row"><p id="form-message" role="status">هنوز پاسخی ثبت نشده است.</p><button class="btn btn-primary" type="submit">ثبت پاسخ‌ها و مشاهده نتیجه <span>←</span></button></div>
+        </form>
+        <section id="result-panel" class="result-panel" hidden aria-live="polite">
+          <div class="result-head"><span class="eyebrow">نتیجه آزمون شما</span><h2 id="score-title">نتیجه آماده است</h2><p id="score-subtitle"></p><div class="score-circle"><strong id="score-percent">۰٪</strong><small>درصد پاسخ صحیح</small></div></div>
+          <div class="review-head"><h3>بررسی پاسخ‌ها</h3><button type="button" class="btn btn-outline" id="retry-button">تلاش دوباره</button></div>
+          <div id="review-list"></div>
+        </section>
+      </div>
+    </div></section>
+    <section class="sources-section"><div class="container"><h2>منابع آزمون زیست‌شناسی پایه دوازدهم</h2><p>سؤالات تألیفی و آموزشی بر اساس کتاب درسی زیست‌شناسی (۳):</p><ul><li>کتاب زیست‌شناسی (۳)، پایه دوازدهم، رشته علوم تجربی، وزارت آموزش‌وپرورش.</li><li>محتوای فصل‌های مولکول‌های اطلاعاتی، جریان اطلاعات در یاخته، انتقال اطلاعات در نسل‌ها، تغییر در اطلاعات وراثتی، از ماده به انرژی، از انرژی به ماده، فناوری‌های نوین زیستی و رفتارهای جانوران.</li></ul><p class="source-warning">این آزمون آموزشی و تمرینی است. برای برنامه درسی و جزئیات کتاب، آخرین اطلاعیه‌های رسمی آموزش‌وپرورش را ملاک قرار دهید.</p></div></section>
+    <section class="faq-section"><div class="container"><h2>پرسش‌های متداول آزمون زیست‌شناسی پایه دوازدهم</h2><details><summary>آیا این سؤالات، سؤالات رسمی آزمون هستند؟</summary><p>خیر. این‌ها سؤالات تمرینی تألیفی بر اساس مواد قانونی ذکرشده هستند و به‌عنوان سؤالات رسمی یا عین دفترچه آزمون معرفی نمی‌شوند.</p></details><details><summary>نمره آزمون چگونه محاسبه می‌شود؟</summary><p>هر پاسخ صحیح یک امتیاز دارد. نمره از تقسیم تعداد پاسخ‌های صحیح بر ۲۰ و ضرب در ۱۰۰ محاسبه می‌شود. در این نسخه نمره منفی در نظر گرفته نشده است.</p></details><details><summary>آیا پاسخ‌ها ذخیره می‌شوند؟</summary><p>در این نسخه آزمایشی، پاسخ‌ها فقط در مرورگر برای محاسبه نتیجه استفاده می‌شوند و در حساب کاربری یا پایگاه داده ذخیره نمی‌شوند.</p></details></div></section>
+    <script type="application/json" id="quiz-data" set:html={JSON.stringify(questions)}></script>
+    <script is:inline>
+      (() => {
+        const form = document.getElementById("quiz-form");
+        const dataNode = document.getElementById("quiz-data");
+        if (!form || !dataNode) return;
+        const questions = JSON.parse(dataNode.textContent || "[]");
+        const count = document.getElementById("answered-count");
+        const fill = document.getElementById("progress-fill");
+        const message = document.getElementById("form-message");
+        const result = document.getElementById("result-panel");
+        const persian = n => new Intl.NumberFormat("fa-IR").format(n);
+        form.addEventListener("change", () => {
+          const answered = questions.filter((_,i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
+          count.textContent = `${persian(answered)} از ${persian(questions.length)}`;
+          fill.style.width = `${answered / questions.length * 100}%`;
+          message.textContent = answered === questions.length ? "همه پاسخ‌ها ثبت شده‌اند؛ می‌توانی نتیجه را ببینی." : `${persian(questions.length - answered)} سؤال باقی مانده است.`;
+        });
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const answers = questions.map((_,i) => form.querySelector(`input[name="q${i}"]:checked`));
+          const missing = answers.findIndex(a => !a);
+          if (missing !== -1) {
+            message.textContent = `لطفاً به سؤال ${persian(missing+1)} هم پاسخ بده.`;
+            document.getElementById(`question-${missing+1}`).scrollIntoView({behavior:"smooth",block:"center"});
+            return;
+          }
+          const correct = answers.reduce((sum,a,i) => sum + (Number(a.value) === questions[i].a ? 1 : 0),0);
+          const percent = Math.round(correct / questions.length * 100);
+          document.getElementById("score-title").textContent = correct >= 8 ? "آفرین! عملکرد خیلی خوبی داشتی." : correct >= 5 ? "خوب پیش رفتی؛ هنوز جای پیشرفت هست." : "این فرصت خوبی برای مرور مباحث است.";
+          document.getElementById("score-subtitle").textContent = `از ${persian(questions.length)} سؤال، ${persian(correct)} پاسخ صحیح و ${persian(questions.length-correct)} پاسخ نادرست داشتی.`;
+          document.getElementById("score-percent").textContent = `${persian(percent)}٪`;
+          document.getElementById("review-list").innerHTML = questions.map((q,i) => {
+            const chosen = Number(answers[i].value), ok = chosen === q.a;
+            return `<article class="review-item ${ok ? "review-correct" : "review-wrong"}"><div class="review-title"><b>سؤال ${persian(i+1)}</b><span>${ok ? "پاسخ صحیح" : "پاسخ نادرست"}</span></div><p>${q.q}</p><div class="review-answer">پاسخ شما: ${q.options[chosen]}</div><div class="review-answer correct-answer">پاسخ صحیح: ${q.options[q.a]}</div><div class="review-explanation"><b>توضیح:</b> ${q.why}</div></article>`;
+          }).join("");
+          result.hidden = false;
+          result.scrollIntoView({behavior:"smooth",block:"start"});
+          form.querySelectorAll("input").forEach(input => input.disabled = true);
+          form.querySelector('button[type="submit"]').disabled = true;
+        });
+        document.getElementById("retry-button").addEventListener("click", () => {
+          form.reset();
+          form.querySelectorAll("input").forEach(input => input.disabled = false);
+          form.querySelector('button[type="submit"]').disabled = false;
+          result.hidden = true;
+          count.textContent = `۰ از ${persian(questions.length)}`;
+          fill.style.width = "0%";
+          message.textContent = "آزمون را دوباره شروع کن.";
+          form.scrollIntoView({behavior:"smooth",block:"start"});
+        });
+      })();
+    </script>
+  </main>
+  <Footer />
+</MainLayout>
