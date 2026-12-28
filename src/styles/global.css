@@ -133,3 +133,98 @@ button,a,input,select,textarea,summary{touch-action:manipulation}
  .home-exam-card p,.home-steps p{font-size:.95rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Jalux dark cheerful theme — soft navy, teal and warm amber */
+:root{
+ color-scheme:dark;
+ --navy:#dce8f7;
+ --gold:#e8c477;
+ --muted:#a9b8cb;
+ --line:#33445e;
+ color:#e7edf7;
+ background:#111c2e;
+}
+html,body{background:#111c2e;color:#e7edf7}
+.site-header{background:#111c2eeF;border-color:#2b3b54}
+.brand,.brand strong{color:#eef4fc}
+.brand-mark{background:#263b59;color:#f0ce86}
+.header-inner nav{color:#c0ccdc}
+.header-inner nav a:hover,.header-cta{color:#f0ce86}
+.nav-menu,.hamburger-nav nav{background:#1b2a40;border-color:#3a4d68;box-shadow:0 15px 35px #0005}
+.nav-menu a:hover,.hamburger-nav nav a:hover{background:#2a3d58}
+.hamburger-nav summary{background:#20324b;border-color:#425571}
+.hamburger-nav summary span{background:#e8eef8}
+.stats-strip,.home-metrics{background:#17243a;border-color:#2d3d56}
+.stats>div,.home-metrics-grid>div{border-color:#34455f}
+.stats span,.home-metrics-grid span{color:#b4c2d4}
+.section,.home-process,.sources-section{background:#111c2e}
+.section-muted,.quiz-section,.home-exams,.faq-section{background:#162338}
+.section-head h2,.home-section-heading h2,.sources-section h2,.faq-section h2{color:#eef3fb}
+.section-head p,.home-section-heading p,.sources-section p,.sources-section ul,.faq-section details p{color:#b1bfd1}
+.exam-card,.steps article,.home-exam-card,.home-steps article,.candidate-card,.question-card,.aside-card,.result-panel,.review-item{
+ background:#1d2c43;border-color:#354862;color:#e6edf7;box-shadow:0 10px 30px #050b1425
+}
+.exam-info h3,.home-exam-card h3,.steps h3,.home-steps h3,.candidate-card h2,.aside-card h2,.quiz-top h2{color:#edf3fb}
+.exam-info p,.exam-meta,.notice,.steps p,.home-exam-card p,.home-steps p,.home-exam-details span,.home-disclaimer{color:#b1bfd1}
+.exam-icon,.home-exam-icon{background:#33445a;color:#f0cf8b}
+.home-exam-icon.bio-icon{background:#203f3b;color:#8bd4b0}
+.home-exam-icon.chem-icon{background:#293b59;color:#a8c5f1}
+.tag{background:#24483e;color:#a5e0bd}
+.home-exam-details{border-color:#354862}
+.home-exam-details span{border-color:#40516a}
+.home-count,.exam-facts span{background:#22334b;border-color:#3b4e69;color:#d0dbea}
+.page-hero{background:linear-gradient(115deg,#1b2b42,#172338);border-color:#34455e}
+.page-hero h1,.question-card h3{color:#f0f4fb}
+.page-hero p,.breadcrumb,.crumb-sep{color:#b5c3d5}
+.quiz-section{background:#142137}
+.aside-card ul,.aside-note,.timer-box,.progress-label,.question-total{color:#c0ccdc}
+.aside-note{background:#3a3427;border-color:#655337;color:#f0d7a2}
+.timer-box{background:#263750}
+.progress-track{background:#34455e}
+.question-card{background:#1c2b42}
+.q-number{background:#3b3a31;color:#f0d18c}
+.q-topic{color:#b7c5d7}
+.option{background:#22334b;border-color:#3b4e68}
+.option:hover{background:#2b405b;border-color:#d4b66f}
+.option:has(input:checked){background:#35402f;border-color:#c7ae70}
+.option-text{color:#e0e8f3}
+.option-letter{background:#35465f;color:#e3eaf4}
+.submit-row p{color:#b8c5d6}
+.btn-primary{background:#e8c477;color:#17243a}
+.btn-outline{background:#22334b;border-color:#4a5d78;color:#e9eff8}
+.result-panel{border-color:#3b4e68}
+.result-head{background:#203b36}
+.result-head h2{color:#eaf6ef}
+.result-head p{color:#c1d4ca}
+.score-circle{border-color:#47765d;color:#a6e0b7}
+.candidate-card p,.candidate-fields label{color:#d0dbea}
+.candidate-fields input{background:#142137;border-color:#465a76;color:#f0f4fb}
+.candidate-fields input::placeholder{color:#91a1b7}
+.candidate-summary{background:#263750;color:#e0e8f3}
+.review-head h3{color:#edf3fb}
+.review-title,.review-answer{color:#c0ccdc}
+.review-explanation{background:#263750;color:#d2ddeb}
+.review-correct{border-right-color:#6bc18b}
+.review-wrong{border-right-color:#e28b80}
+.sources-section a{color:#f0cf8a}
+.source-warning{background:#3a3427;color:#f0d7a2!important}
+.faq-section details{border-color:#354862}
+.faq-section summary{color:#e7edf7}
+.site-footer{background:#0b1423;border-color:#26364d}
+.footer-inner p,.footer-inner small{color:#aebdd0}
+.bottom-cta,.home-last-cta{background:linear-gradient(110deg,#203b55,#17283f)}
+.home-hero{background:radial-gradient(ellipse at 78% 45%,#385b70 0,transparent 36%),linear-gradient(115deg,#101d31,#19334b 58%,#20445a)}
+.home-hero-copy>p{color:#d1dce9}
+.home-trust-row{color:#c4d2e0}
+.home-exam-featured{border-top-color:#e8c477}
+.home-exam-link{color:#f0cf8a}
+.home-steps article{background:linear-gradient(145deg,#1e3048,#1a293e)}
+.visual-card{background:#f8fafc;color:#1c2a42}
+@media(max-width:600px){
+ .header-inner nav{border-color:#34455e}
+}
+@media print{
+ :root{color-scheme:light}
+ html,body{background:#fff!important;color:#111!important}
+}
