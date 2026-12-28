@@ -273,3 +273,10 @@ html{font-size:19px}
 .jalux-identity-note{margin:20px 0 0;text-align:center;color:#e8c477;font-size:.78rem;direction:ltr;letter-spacing:.3px}
 .footer-brand small{letter-spacing:.5px}
 @media(max-width:600px){.jalux-identity{padding:45px 0}.jalux-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jalux-letter-grid article:last-child{grid-column:1/-1}.jalux-identity-note{font-size:.68rem;line-height:1.8}}
+
+/* Complete, scrollable chapter navigation */
+.hamburger-nav nav{max-height:min(78vh,680px);overflow-y:auto;overscroll-behavior:contain}
+.hamburger-nav .menu-group-title{display:block;padding:10px 12px 4px;color:#e8c477;font-size:13px}
+.hamburger-nav .menu-divider{height:1px;background:#42536b;margin:7px 4px}
+.home-guide-grid ul{margin:8px 0 16px;padding-right:20px;line-height:2}
+.home-guide-grid li{margin:2px 0}

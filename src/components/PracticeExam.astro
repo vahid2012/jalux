@@ -1,0 +1,107 @@
+---
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import MainLayout from "../layouts/MainLayout.astro";
+const { title, description, slug, keywords, questions, sourceItems, intro } = Astro.props;
+const fa = (n) => new Intl.NumberFormat("fa-IR").format(n);
+---
+<MainLayout title={title} description={description}>
+  <Fragment slot="head">
+    <meta name="keywords" content={keywords} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={`https://jalux.ir/${slug}/`} />
+    <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Quiz","name":title,"description":description,"inLanguage":"fa-IR","educationalLevel":"آمادگی آزمون حرفه‌ای"})} />
+  </Fragment>
+  <Header />
+  <main>
+    <section class="page-hero"><div class="container">
+      <a class="breadcrumb" href="/">خانه</a><span class="crumb-sep">/</span><span>{title}</span>
+      <div class="eyebrow">آزمون آنلاین رایگان گردشگری · جالوکس</div>
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <div class="exam-facts"><span>۲۰ سؤال چهارگزینه‌ای</span><span>۳۰ دقیقه</span><span>تصحیح خودکار</span><span>پاسخ تشریحی</span><span>رایگان</span></div>
+    </div></section>
+    <section class="sources-section"><div class="container">
+      <h2>منابع و سرفصل‌های پیشنهادی مطالعه</h2>
+      <p>این فهرست برای جهت‌دهی به مطالعه است. سرفصل‌ها و شرایط آزمون ممکن است تغییر کنند؛ اطلاعیه و منابع رسمی دوره جاری را ملاک نهایی قرار دهید.</p>
+      <div class="source-groups">
+        {sourceItems.map((item, i) => <details class="source-group" open={i === 0}><summary>{i + 1}. {item.title}</summary><div class="source-group-content"><p>{item.description}</p>{item.url && <p><a href={item.url} target="_blank" rel="noopener noreferrer">مشاهده مرجع و اطلاعات بیشتر</a></p>}</div></details>)}
+      </div>
+      <p class="source-warning">توجه: پرسش‌های این صفحه تألیفی و تمرینی هستند و عین سؤالات رسمی یا تضمین‌کننده قبولی نیستند. برای قوانین، بخشنامه‌ها و منابع آزمون، آخرین نسخه منتشرشده از مرجع ذی‌صلاح را بررسی کنید.</p>
+    </div></section>
+    <section class="quiz-section"><div class="container quiz-layout">
+      <aside class="quiz-aside"><div class="aside-card"><span class="eyebrow">راهنمای آزمون</span><h2>آماده‌ای؟</h2><ul><li>۲۰ پرسش چهارگزینه‌ای پیش رو داری.</li><li>برای هر سؤال یک گزینه انتخاب کن.</li><li>در پایان، نمره و توضیح پاسخ‌ها نمایش داده می‌شود.</li></ul><div class="timer-box"><span>زمان باقی‌مانده</span><strong id="tourism-timer">۳۰:۰۰</strong></div><div class="progress-label"><span>پاسخ داده‌شده</span><b id="tourism-count">۰ از ۲۰</b></div><div class="progress-track"><div id="tourism-progress"></div></div></div><div class="aside-note">این آزمون رایگان صرفاً برای تمرین و خودارزیابی است.</div></aside>
+      <div class="quiz-main">
+        <form id="tourism-quiz">
+          <div class="quiz-top"><div><span class="eyebrow">JALUX · TOURISM PRACTICE</span><h2>به پرسش‌ها پاسخ بده</h2></div><span class="question-total">۲۰ پرسش</span></div>
+          {questions.map((q, i) => <fieldset class="question-card" id={`tourism-question-${i + 1}`}><legend><span class="q-number">{fa(i + 1)}</span><span class="q-topic">{q.topic}</span></legend><h3>{q.question}</h3><div class="options">{q.options.map((option, j) => <label class="option"><input type="radio" name={`q${i}`} value={j} /><span class="option-letter">{["الف","ب","ج","د"][j]}</span><span class="option-text">{option}</span></label>)}</div></fieldset>)}
+          <div class="submit-row"><p id="tourism-message" role="status">هنوز پاسخی ثبت نشده است.</p><button class="btn btn-primary" type="submit">ثبت پاسخ‌ها و مشاهده کارنامه ←</button></div>
+        </form>
+        <section id="tourism-result" class="result-panel" hidden aria-live="polite"><div class="result-head"><span class="eyebrow">کارنامه آزمون تمرینی</span><h2 id="tourism-result-title">نتیجه آزمون</h2><p id="tourism-score"></p><div class="score-circle"><strong id="tourism-percent">۰٪</strong><small>درصد پاسخ صحیح</small></div></div><div class="result-actions"><button type="button" class="btn btn-primary" id="tourism-print">چاپ کارنامه / ذخیره PDF</button><button type="button" class="btn btn-outline" id="tourism-retry">تلاش دوباره</button></div><div class="review-head"><h3>بررسی پاسخ‌ها و توضیحات</h3></div><div id="tourism-review"></div></section>
+      </div>
+    </div></section>
+    <section class="faq-section"><div class="container"><h2>پرسش‌های متداول</h2>
+      <details><summary>آیا این سؤالات، سؤالات رسمی آزمون هستند؟</summary><p>خیر؛ پرسش‌ها برای تمرین و خودارزیابی تألیف شده‌اند و به‌عنوان دفترچه رسمی معرفی نمی‌شوند.</p></details>
+      <details><summary>آیا شرکت در آزمون رایگان است؟</summary><p>بله؛ این آزمون در جالوکس رایگان است.</p></details>
+      <details><summary>نمره منفی دارد؟</summary><p>در این نسخه تمرینی نمره منفی اعمال نمی‌شود؛ هر پاسخ صحیح یک امتیاز دارد.</p></details>
+    </div></section>
+    <script type="application/json" id="tourism-questions" set:html={JSON.stringify(questions)}></script>
+    <script is:inline>
+      (() => {
+        const form = document.getElementById("tourism-quiz");
+        const node = document.getElementById("tourism-questions");
+        if (!form || !node) return;
+        const data = JSON.parse(node.textContent || "[]");
+        const fa = n => new Intl.NumberFormat("fa-IR").format(n);
+        const count = document.getElementById("tourism-count");
+        const progress = document.getElementById("tourism-progress");
+        const timer = document.getElementById("tourism-timer");
+        const message = document.getElementById("tourism-message");
+        let remaining = 30 * 60;
+        let finished = false;
+        const updateProgress = () => {
+          const answered = data.filter((_, i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
+          count.textContent = `${fa(answered)} از ${fa(data.length)}`;
+          progress.style.width = `${answered / data.length * 100}%`;
+          message.textContent = answered ? `${fa(answered)} پاسخ از ${fa(data.length)} سؤال ثبت شده است.` : "هنوز پاسخی ثبت نشده است.";
+        };
+        form.addEventListener("change", updateProgress);
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          clearInterval(clock);
+          const answers = data.map((_, i) => form.querySelector(`input[name="q${i}"]:checked`));
+          const correct = answers.reduce((sum, a, i) => sum + (a && Number(a.value) === data[i].answer ? 1 : 0), 0);
+          const percent = Math.round(correct / data.length * 100);
+          document.getElementById("tourism-result-title").textContent = percent >= 80 ? "آفرین؛ آمادگی خوبی داری." : percent >= 50 ? "نتیجه قابل‌قبول است؛ مرور را ادامه بده." : "برای تسلط بیشتر، منابع را دوباره مرور کن.";
+          document.getElementById("tourism-score").textContent = `از ${fa(data.length)} سؤال، ${fa(correct)} پاسخ صحیح داشتی و ${fa(data.length - correct)} سؤال بدون پاسخ یا نادرست بود.`;
+          document.getElementById("tourism-percent").textContent = fa(percent) + "٪";
+          document.getElementById("tourism-review").innerHTML = data.map((q, i) => {
+            const chosen = answers[i] ? Number(answers[i].value) : -1;
+            const ok = chosen === q.answer;
+            const safe = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+            return `<article class="review-item ${ok ? "review-correct" : "review-wrong"}"><div class="review-title"><b>سؤال ${fa(i + 1)}</b><span>${ok ? "پاسخ صحیح" : chosen < 0 ? "بدون پاسخ" : "پاسخ نادرست"}</span></div><p>${safe(q.question)}</p><div class="review-answer">پاسخ شما: ${chosen < 0 ? "ثبت نشده" : safe(q.options[chosen])}</div><div class="review-answer correct-answer">پاسخ صحیح: ${safe(q.options[q.answer])}</div><div class="review-explanation"><b>توضیح:</b> ${safe(q.explanation)}</div></article>`;
+          }).join("");
+          form.querySelectorAll("input").forEach(input => input.disabled = true);
+          form.querySelector("button[type=submit]").disabled = true;
+          const result = document.getElementById("tourism-result");
+          result.hidden = false;
+          result.scrollIntoView({behavior:"smooth", block:"start"});
+        };
+        const clock = setInterval(() => {
+          if (finished) return;
+          remaining = Math.max(0, remaining - 1);
+          timer.textContent = `${fa(Math.floor(remaining / 60)).padStart(2, "۰")}:${fa(remaining % 60).padStart(2, "۰")}`;
+          if (remaining === 0) finish();
+        }, 1000);
+        form.addEventListener("submit", event => { event.preventDefault(); finish(); });
+        document.getElementById("tourism-print").addEventListener("click", () => window.print());
+        document.getElementById("tourism-retry").addEventListener("click", () => window.location.reload());
+        updateProgress();
+      })();
+    </script>
+  </main>
+  <Footer />
+</MainLayout>
