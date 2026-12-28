@@ -57,9 +57,11 @@ export async function GET({ request, locals, cookies }: APIContext) {
     }
 
     accessToken = crypto.randomUUID() + crypto.randomUUID();
+    const paidAt = new Date();
+    const accessExpiresAt = new Date(paidAt.getTime() + 2 * 60 * 60 * 1000).toISOString();
     await env.DB.prepare(
-      "UPDATE exam_payments SET status = 'paid', access_token = ?, ref_id = ?, paid_at = ? WHERE id = ? AND status = 'pending'"
-    ).bind(accessToken, String(verification.data?.ref_id ?? ""), new Date().toISOString(), order.id).run();
+      "UPDATE exam_payments SET status = 'paid', access_token = ?, ref_id = ?, paid_at = ?, expires_at = ? WHERE id = ? AND status = 'pending'"
+    ).bind(accessToken, String(verification.data?.ref_id ?? ""), paidAt.toISOString(), accessExpiresAt, order.id).run();
     const confirmed = await env.DB.prepare("SELECT access_token FROM exam_payments WHERE id = ? AND status = 'paid' LIMIT 1").bind(order.id).first<{access_token:string}>();
     accessToken = confirmed?.access_token || null;
   }
