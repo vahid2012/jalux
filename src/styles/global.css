@@ -256,3 +256,9 @@ html{font-size:19px}
 .sources-section .source-group-content li{margin:12px 0;line-height:2}
 .sources-section .source-group-content li p{margin:4px 0 0;color:#b1bfd1;font-size:.92rem}
 @media print{.sources-section .source-group{break-inside:avoid}}
+
+
+/* Chapter links in the hamburger menu */
+.hamburger-nav nav{max-height:min(78vh,620px);overflow-y:auto}
+.hamburger-nav .menu-group-title{display:block;padding:10px 12px 4px;color:var(--navy);font-size:13px}
+.hamburger-nav .menu-divider{height:1px;background:var(--line);margin:7px 4px}
