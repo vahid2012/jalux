@@ -72,7 +72,9 @@ const questions = [
         const timerNode = document.getElementById("timer-display");
         const renderTimer = () => { const m = Math.floor(secondsLeft / 60), s = secondsLeft % 60; timerNode.textContent = `${persian(m).padStart(2,"۰")}:${persian(s).padStart(2,"۰")}`; if (secondsLeft <= 60) timerNode.style.color = "#bd5148"; };
         renderTimer();
-        const timerId = setInterval(() => { secondsLeft--; renderTimer(); if (secondsLeft <= 0) { clearInterval(timerId); timeExpired = true; form.requestSubmit(); } }, 1000);
+        let timerId;
+        const startTimer = () => { clearInterval(timerId); timerId = setInterval(() => { secondsLeft--; renderTimer(); if (secondsLeft <= 0) { clearInterval(timerId); timeExpired = true; form.requestSubmit(); } }, 1000); };
+        startTimer();
         form.addEventListener("change", () => {
           const answered = questions.filter((_,i) => form.querySelector(`input[name="q${i}"]:checked`)).length;
           count.textContent = `${persian(answered)} از ${persian(questions.length)}`;
@@ -108,7 +110,7 @@ const questions = [
           form.querySelectorAll("input").forEach(input => input.disabled = false);
           form.querySelector('button[type="submit"]').disabled = false;
           result.hidden = true;
-          secondsLeft = 30 * 60; timeExpired = false; renderTimer();
+          secondsLeft = 30 * 60; timeExpired = false; renderTimer(); startTimer();
           count.textContent = `۰ از ${persian(questions.length)}`;
           fill.style.width = "0%";
           message.textContent = "آزمون را دوباره شروع کن.";
