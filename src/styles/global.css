@@ -273,3 +273,41 @@ html{font-size:19px}
 .jalux-identity-note{margin:20px 0 0;text-align:center;color:#e8c477;font-size:.78rem;direction:ltr;letter-spacing:.3px}
 .footer-brand small{letter-spacing:.5px}
 @media(max-width:600px){.jalux-identity{padding:45px 0}.jalux-letter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jalux-letter-grid article:last-child{grid-column:1/-1}.jalux-identity-note{font-size:.68rem;line-height:1.8}}
+
+
+/* Branded, print-friendly JALUX exam report */
+.result-panel{overflow:hidden;border-radius:18px}
+.result-head{position:relative;padding:30px 26px 26px}
+.result-head .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#e8c477;font-weight:800;letter-spacing:.04em}
+.result-head .eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8c477;box-shadow:0 0 0 4px #e8c47722}
+.result-head h2{margin:8px 0 5px;line-height:1.7}
+.result-head>p{margin:0 auto 16px;max-width:680px;line-height:2}
+.score-circle{width:128px;height:128px;margin:20px auto 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-width:5px;border-style:solid;border-radius:50%;background:#162b38}
+.score-circle strong{font-size:2rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.score-circle small{font-size:.72rem;color:#c5d5d0}
+.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 22px;border-bottom:1px solid #354862}
+.review-head{padding:18px 22px 4px}
+.review-head h3{margin:0;font-size:1.15rem}
+#review-list{padding:12px 22px 24px}
+@media(max-width:600px){
+ .result-head{padding:23px 16px}
+ .score-circle{width:112px;height:112px}
+ .result-actions{padding:16px;gap:9px}
+ #review-list{padding:10px 14px 18px}
+}
+@media print{
+ .result-panel{overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ .result-head{padding:22px 18px!important;background:#fff!important;color:#17243a!important;border:1px solid #cbd3dd!important;border-radius:12px 12px 0 0!important}
+ .result-head:before{content:"JALUX  |  جالوکس";display:block;margin:0 0 10px;padding:0 0 9px;border-bottom:2px solid #b18b4e;color:#17243a;font-size:19px;font-weight:800;letter-spacing:1.5px;direction:ltr;text-align:left}
+ .result-head:after{content:"از یادگیری تا موفقیت، با سنجش هوشمند";display:block;margin-top:12px;color:#58677b;font-size:11px;text-align:center}
+ .result-head .eyebrow{color:#7b5b2b!important}
+ .result-head .eyebrow:before{display:none}
+ .result-head h2,.result-head>p,.score-circle strong,.score-circle small{color:#17243a!important}
+ .score-circle{background:#fff!important;border-color:#b18b4e!important}
+ .result-actions{display:none!important}
+ .review-head{padding:14px 4px 4px!important}
+ #review-list{padding:8px 0!important}
+ .review-item{background:#fff!important;color:#17243a!important;border-color:#cbd3dd!important}
+ .review-title,.review-answer,.review-explanation{color:#26354d!important}
+ .review-explanation{background:#f3f5f7!important}
+}
