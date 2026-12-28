@@ -68,7 +68,8 @@ const candidateData = paidOrder ? {fullName:paidOrder.candidate_name,phone:paidO
     <script type="application/json" id="quiz-data" set:html={JSON.stringify(questions)}></script>\n    <script type="application/json" id="candidate-data" set:html={JSON.stringify(candidateData)}></script>
     <script is:inline>
       (() => {
-        const examSlug = "azmoon-kargozar-gomrok";\n        const form = document.getElementById("quiz-form");
+        const examSlug = "azmoon-kargozar-gomrok";
+        const form = document.getElementById("quiz-form");
         const dataNode = document.getElementById("quiz-data");
         if (!form || !dataNode) return;
         const questions = JSON.parse(dataNode.textContent || "[]");
