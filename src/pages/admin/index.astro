@@ -28,7 +28,7 @@ document.querySelectorAll<HTMLButtonElement>("button[data-action]").forEach((b)=
  const endpoint=isPayment?"/api/admin/ads/"+id+"/payment":"/api/admin/ads/"+id+"/review";
  if(!window.confirm("از ثبت این تصمیم مطمئن هستید؟"))return;
  const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({decision})});
- const data=await response.json().catch(()=>({}));
+ const data=await response.json().catch(()=>({})) as {error?:string};
  if(out)out.textContent=data.error||(response.ok?"تصمیم ثبت شد؛ صفحه تازه‌سازی می‌شود.":"عملیات انجام نشد.");
  if(response.ok)window.location.reload();
 }));
