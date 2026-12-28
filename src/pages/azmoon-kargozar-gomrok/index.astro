@@ -65,7 +65,8 @@ const candidateData = paidOrder ? {fullName:paidOrder.candidate_name,phone:paidO
     </div></section>
     
     <section class="faq-section"><div class="container"><h2>پرسش‌های متداول آزمون کارگزار گمرکی</h2><details><summary>آیا این سؤالات، سؤالات رسمی آزمون هستند؟</summary><p>خیر. این‌ها سؤالات تمرینی تألیفی بر اساس مواد قانونی ذکرشده هستند و به‌عنوان سؤالات رسمی یا عین دفترچه آزمون معرفی نمی‌شوند.</p></details><details><summary>نمره آزمون چگونه محاسبه می‌شود؟</summary><p>هر پاسخ صحیح یک امتیاز دارد. نمره از تقسیم تعداد پاسخ‌های صحیح بر ۲۰ و ضرب در ۱۰۰ محاسبه می‌شود. در این نسخه نمره منفی در نظر گرفته نشده است.</p></details><details><summary>آیا پاسخ‌ها ذخیره می‌شوند؟</summary><p>در این نسخه آزمایشی، پاسخ‌ها فقط در مرورگر برای محاسبه نتیجه استفاده می‌شوند و در حساب کاربری یا پایگاه داده ذخیره نمی‌شوند.</p></details></div></section>
-    <script type="application/json" id="quiz-data" set:html={JSON.stringify(questions)}></script>\n    <script type="application/json" id="candidate-data" set:html={JSON.stringify(candidateData)}></script>
+    <script type="application/json" id="quiz-data" set:html={JSON.stringify(questions)}></script>
+    <script type="application/json" id="candidate-data" set:html={JSON.stringify(candidateData)}></script>
     <script is:inline>
       (() => {
         const examSlug = "azmoon-kargozar-gomrok";
