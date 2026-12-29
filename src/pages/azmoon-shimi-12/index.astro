@@ -3,6 +3,7 @@ export const prerender = false;
 import MainLayout from "../../layouts/MainLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { assertExamQuestions } from "../../lib/exam-validation";
 const allQuestions = [
  {id:11,topic:"شیمی · ساختار اتم",q:"عدد اتمی یک عنصر نشان‌دهنده تعداد کدام ذره در هسته اتم خنثی است؟",options:["نوترون","پروتون","الکترون لایه ظرفیت","نوکلئون"],a:1,why:"عدد اتمی برابر تعداد پروتون‌های هسته است و هویت عنصر را مشخص می‌کند."},
  {id:12,topic:"شیمی · ساختار اتم",q:"ایزوتوپ‌های یک عنصر در چه چیزی با هم تفاوت دارند؟",options:["تعداد پروتون","تعداد نوترون","عدد اتمی","بار هسته"],a:1,why:"ایزوتوپ‌ها تعداد پروتون یکسان و تعداد نوترون متفاوت دارند."},
@@ -28,7 +29,7 @@ const allQuestions = [
 const examSlug = "azmoon-shimi-12";
 // پرداخت موقتاً غیرفعال است؛ آزمون‌ها بدون درگاه در دسترس هستند.
 const hasAccess = true;
-const questions = allQuestions;
+const questions = assertExamQuestions("شیمی دوازدهم", allQuestions);
 const candidateData = {fullName:"شرکت‌کننده مهمان",phone:"—",age:"—"};
 ---
 <MainLayout title="آزمون آنلاین شیمی دوازدهم | نمونه سؤال و تمرین کنکور تجربی | جالوکس" description="آزمون تمرینی شیمی دوازدهم با ۲۰ سؤال چهارگزینه‌ای، زمان‌سنج ۳۰ دقیقه‌ای، تصحیح خودکار و پاسخ‌نامه برای مرور مفاهیم و محاسبات.">
