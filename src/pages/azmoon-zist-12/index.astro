@@ -3,6 +3,7 @@ export const prerender = false;
 import MainLayout from "../../layouts/MainLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { assertExamQuestions } from "../../lib/exam-validation";
 const allQuestions = [
  {id:11,topic:"زیست‌شناسی · مولکول‌های اطلاعاتی",q:"واحد سازنده اصلی DNA کدام است؟",options:["نوکلئوتید","آمینواسید","گلوکز","اسید چرب"],a:0,why:"DNA از نوکلئوتیدها ساخته شده است؛ هر نوکلئوتید شامل قند، فسفات و باز آلی است."},
  {id:12,topic:"زیست‌شناسی · مولکول‌های اطلاعاتی",q:"در DNA، آدنین با کدام باز جفت می‌شود؟",options:["گوانین","سیتوزین","تیمین","یوراسیل"],a:2,why:"در DNA آدنین با تیمین و گوانین با سیتوزین جفت می‌شود."},
@@ -28,7 +29,7 @@ const allQuestions = [
 const examSlug = "azmoon-zist-12";
 // پرداخت موقتاً غیرفعال است؛ آزمون‌ها بدون درگاه در دسترس هستند.
 const hasAccess = true;
-const questions = allQuestions;
+const questions = assertExamQuestions("زیست‌شناسی دوازدهم", allQuestions);
 const candidateData = {fullName:"شرکت‌کننده مهمان",phone:"—",age:"—"};
 ---
 <MainLayout title="آزمون آنلاین زیست‌شناسی دوازدهم | نمونه سؤال و آمادگی کنکور تجربی | جالوکس" description="آزمون تمرینی زیست‌شناسی دوازدهم با ۲۰ سؤال چهارگزینه‌ای، زمان‌سنج ۳۰ دقیقه‌ای، تصحیح خودکار و پاسخ‌نامه تشریحی برای مرور مباحث و آمادگی کنکور تجربی.">
