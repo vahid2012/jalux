@@ -111,16 +111,14 @@ const questions = item[2];
   </Fragment>
   <Header />
   <main>
-    <section class="page-hero"><div class="container"><a class="breadcrumb" href="/">خانه</a><span class="crumb-sep">/</span><a class="breadcrumb" href={`/${slug}/`}>{subject}</a><span class="crumb-sep">/</span><span>فصل {chapter}</span><div class="eyebrow">آزمون رایگان فصل‌به‌فصل</div><h1>آزمون فصل {chapter}: {item[0]}</h1><p>{item[1]}؛ پنج سؤال چهارگزینه‌ای برای سنجش یادگیری، همراه با تصحیح خودکار و توضیح پاسخ‌ها.</p><div class="exam-facts"><span>۵ سؤال</span><span>رایگان</span><span>حدود ۸ دقیقه</span><span>پاسخ تشریحی</span></div></div></section>
-    <section class="quiz-section"><div class="container"><div class="quiz-main"><div class="quiz-top"><div><span class="eyebrow">تمرین آموزشی</span><h2>به پرسش‌ها پاسخ بده</h2></div><span class="question-total">فصل {chapter} · {subject}</span></div>
+<section class="quiz-section"><div class="container"><div class="quiz-main"><div class="quiz-top"><div><span class="eyebrow">تمرین آموزشی</span><h2>به پرسش‌ها پاسخ بده</h2></div><span class="question-total">فصل {chapter} · {subject}</span></div>
     <form id="chapter-quiz">
       {questions.map((q, i) => <fieldset class="question-card"><legend><span class="q-number">{String(i+1).padStart(2,"0")}</span><span class="q-topic">{item[0]}</span></legend><h3>{q[0]}</h3><div class="options">{q[1].map((option, j) => <label class="option"><input type="radio" name={`q${i}`} value={j} /><span class="option-letter">{["الف","ب","ج","د"][j]}</span><span class="option-text">{option}</span></label>)}</div></fieldset>)}
       <div class="submit-row"><p id="quiz-message">پس از پاسخ به همه پرسش‌ها، نتیجه را مشاهده کن.</p><button class="btn btn-primary" type="submit">تصحیح و مشاهده نتیجه</button></div>
     </form>
     <section id="chapter-result" class="result-panel" hidden><div class="result-head"><span class="eyebrow">نتیجه آزمون رایگان</span><h2 id="chapter-score-title">کارنامه تمرین</h2><p id="chapter-score"></p><div class="score-circle"><strong id="chapter-percent">۰٪</strong><small>درصد پاسخ صحیح</small></div></div><div class="review-head"><h3>بررسی پاسخ‌ها</h3><button class="btn btn-outline" type="button" id="chapter-print">چاپ / ذخیره PDF</button></div><div id="chapter-review"></div></section>
     </div></div></section>
-    <section class="sources-section"><div class="container"><h2>ادامه مسیر مطالعه {subject}</h2><p>برای یادگیری بهتر، پس از این تمرین سراغ فصل‌های دیگر برو و در پایان در آزمون جامع شرکت کن.</p><ul>{chapters.map((c,i)=><li><a href={`/${slug}/fasl-${i+1}/`}>آزمون رایگان فصل {i+1}: {c[0]}</a></li>)}</ul><p><a href={`/${slug}/`}>صفحه اصلی آزمون {subject}</a> · <a href="/">بازگشت به جالوکس</a></p></div></section>
-  </main>
+</main>
   <Footer />
   <script type="application/json" id="chapter-questions" set:html={JSON.stringify(questions)}></script>
   <script is:inline>
