@@ -2,8 +2,10 @@
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import MainLayout from "../layouts/MainLayout.astro";
+import { assertExamQuestions } from "../lib/exam-validation";
 const { title, description, slug, keywords, questions, sourceItems, intro } = Astro.props;
 const fa = (n) => new Intl.NumberFormat("fa-IR").format(n);
+assertExamQuestions(title, questions);
 ---
 <MainLayout title={title} description={description}>
   <Fragment slot="head">
