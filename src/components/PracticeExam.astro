@@ -16,14 +16,7 @@ const fa = (n) => new Intl.NumberFormat("fa-IR").format(n);
   </Fragment>
   <Header />
   <main>
-    <section class="page-hero"><div class="container">
-      <a class="breadcrumb" href="/">خانه</a><span class="crumb-sep">/</span><span>{title}</span>
-      <div class="eyebrow">آزمون آنلاین رایگان گردشگری · جالوکس</div>
-      <h1>{title}</h1>
-      <p>{intro}</p>
-      <div class="exam-facts"><span>۲۰ سؤال چهارگزینه‌ای</span><span>۳۰ دقیقه</span><span>تصحیح خودکار</span><span>پاسخ تشریحی</span><span>رایگان</span></div><a class="btn btn-primary" href="#quiz">شروع آزمون و ورود به سؤال‌ها ←</a>
-    </div></section>
-    <section class="quiz-section" id="quiz"><div class="container quiz-layout">
+<section class="quiz-section" id="quiz"><div class="container quiz-layout">
       <aside class="quiz-aside"><div class="aside-card"><span class="eyebrow">راهنمای آزمون</span><h2>آماده‌ای؟</h2><ul><li>۲۰ پرسش چهارگزینه‌ای پیش رو داری.</li><li>برای هر سؤال یک گزینه انتخاب کن.</li><li>در پایان، نمره و توضیح پاسخ‌ها نمایش داده می‌شود.</li></ul><div class="timer-box"><span>زمان باقی‌مانده</span><strong id="tourism-timer">۳۰:۰۰</strong></div><div class="progress-label"><span>پاسخ داده‌شده</span><b id="tourism-count">۰ از ۲۰</b></div><div class="progress-track"><div id="tourism-progress"></div></div></div><div class="aside-note">این آزمون رایگان صرفاً برای تمرین و خودارزیابی است.</div></aside>
       <div class="quiz-main">
         <form id="tourism-quiz">
