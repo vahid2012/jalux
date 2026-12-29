@@ -23,14 +23,6 @@ const fa = (n) => new Intl.NumberFormat("fa-IR").format(n);
       <p>{intro}</p>
       <div class="exam-facts"><span>۲۰ سؤال چهارگزینه‌ای</span><span>۳۰ دقیقه</span><span>تصحیح خودکار</span><span>پاسخ تشریحی</span><span>رایگان</span></div><a class="btn btn-primary" href="#quiz">شروع آزمون و ورود به سؤال‌ها ←</a>
     </div></section>
-    <section class="sources-section"><div class="container">
-      <h2>منابع و سرفصل‌های پیشنهادی مطالعه</h2>
-      <p>این فهرست برای جهت‌دهی به مطالعه است. سرفصل‌ها و شرایط آزمون ممکن است تغییر کنند؛ اطلاعیه و منابع رسمی دوره جاری را ملاک نهایی قرار دهید.</p>
-      <div class="source-groups">
-        {sourceItems.map((item, i) => <details class="source-group" open={i === 0}><summary>{i + 1}. {item.title}</summary><div class="source-group-content"><p>{item.description}</p>{item.url && <p><a href={item.url} target="_blank" rel="noopener noreferrer">مشاهده مرجع و اطلاعات بیشتر</a></p>}</div></details>)}
-      </div>
-      <p class="source-warning">توجه: پرسش‌های این صفحه تألیفی و تمرینی هستند و عین سؤالات رسمی یا تضمین‌کننده قبولی نیستند. برای قوانین، بخشنامه‌ها و منابع آزمون، آخرین نسخه منتشرشده از مرجع ذی‌صلاح را بررسی کنید.</p>
-    </div></section>
     <section class="quiz-section" id="quiz"><div class="container quiz-layout">
       <aside class="quiz-aside"><div class="aside-card"><span class="eyebrow">راهنمای آزمون</span><h2>آماده‌ای؟</h2><ul><li>۲۰ پرسش چهارگزینه‌ای پیش رو داری.</li><li>برای هر سؤال یک گزینه انتخاب کن.</li><li>در پایان، نمره و توضیح پاسخ‌ها نمایش داده می‌شود.</li></ul><div class="timer-box"><span>زمان باقی‌مانده</span><strong id="tourism-timer">۳۰:۰۰</strong></div><div class="progress-label"><span>پاسخ داده‌شده</span><b id="tourism-count">۰ از ۲۰</b></div><div class="progress-track"><div id="tourism-progress"></div></div></div><div class="aside-note">این آزمون رایگان صرفاً برای تمرین و خودارزیابی است.</div></aside>
       <div class="quiz-main">
@@ -41,6 +33,14 @@ const fa = (n) => new Intl.NumberFormat("fa-IR").format(n);
         </form>
         <section id="tourism-result" class="result-panel" hidden aria-live="polite"><div class="result-head"><span class="eyebrow">کارنامه آزمون تمرینی</span><h2 id="tourism-result-title">نتیجه آزمون</h2><p id="tourism-score"></p><div class="score-circle"><strong id="tourism-percent">۰٪</strong><small>درصد پاسخ صحیح</small></div></div><div class="result-actions"><button type="button" class="btn btn-primary" id="tourism-print">چاپ کارنامه / ذخیره PDF</button><button type="button" class="btn btn-outline" id="tourism-retry">تلاش دوباره</button></div><div class="review-head"><h3>بررسی پاسخ‌ها و توضیحات</h3></div><div id="tourism-review"></div></section>
       </div>
+    </div></section>
+    <section class="sources-section"><div class="container">
+      <h2>منابع و سرفصل‌های پیشنهادی مطالعه</h2>
+      <p>این فهرست برای جهت‌دهی به مطالعه است. سرفصل‌ها و شرایط آزمون ممکن است تغییر کنند؛ اطلاعیه و منابع رسمی دوره جاری را ملاک نهایی قرار دهید.</p>
+      <div class="source-groups">
+        {sourceItems.map((item, i) => <details class="source-group" open={i === 0}><summary>{i + 1}. {item.title}</summary><div class="source-group-content"><p>{item.description}</p>{item.url && <p><a href={item.url} target="_blank" rel="noopener noreferrer">مشاهده مرجع و اطلاعات بیشتر</a></p>}</div></details>)}
+      </div>
+      <p class="source-warning">توجه: پرسش‌های این صفحه تألیفی و تمرینی هستند و عین سؤالات رسمی یا تضمین‌کننده قبولی نیستند. برای قوانین، بخشنامه‌ها و منابع آزمون، آخرین نسخه منتشرشده از مرجع ذی‌صلاح را بررسی کنید.</p>
     </div></section>
     <section class="faq-section"><div class="container"><h2>پرسش‌های متداول</h2>
       <details><summary>آیا این سؤالات، سؤالات رسمی آزمون هستند؟</summary><p>خیر؛ پرسش‌ها برای تمرین و خودارزیابی تألیف شده‌اند و به‌عنوان دفترچه رسمی معرفی نمی‌شوند.</p></details>
