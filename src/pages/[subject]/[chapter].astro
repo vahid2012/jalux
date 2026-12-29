@@ -3,6 +3,7 @@ export const prerender = false;
 import MainLayout from "../../layouts/MainLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { assertChapterQuestionSets } from "../../lib/exam-validation";
 
 const bio: any[] = [
 ["مولکول‌های اطلاعاتی","DNA، RNA، نوکلئوتید و همانندسازی",[
@@ -93,6 +94,9 @@ const chem: any[] = [
 ["کاتالیزگر در یک واکنش چه اثری دارد؟",["کاهش انرژی فعال‌سازی مسیر واکنش","افزایش انرژی فعال‌سازی","مصرف کامل واکنش‌دهنده","تغییر ثابت تعادل در دمای ثابت"],0,"کاتالیزگر مسیر واکنش با انرژی فعال‌سازی کمتر فراهم می‌کند و در پایان مصرف خالص نمی‌شود."]
 ]]
 ];
+
+assertChapterQuestionSets("زیست‌شناسی دوازدهم", bio, 8);
+assertChapterQuestionSets("شیمی دوازدهم", chem, 4);
 
 const slug = Astro.params.subject;
 const chapter = Number((Astro.params.chapter || "").replace("fasl-",""));
